@@ -1,0 +1,110 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import Page from "../../layouts/Page.astro";
+
+export async function getStaticPaths() {
+  const terms = await getCollection("terms");
+  return terms.map((term) => ({ params: { term: term.id }, props: { term: term.data } }));
+}
+
+const { term } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// `npm run dev` does not find a folder's index.html in public/ by itself.
+const example = `${base}examples/${term.example.folder}/${import.meta.env.DEV ? "index.html" : ""}`;
+const reportTitle = encodeURIComponent(`Mistake in "${term.name}"`);
+const reportLink = `https://github.com/AndrewGodlewsky/fullstackvocab/issues/new?title=${reportTitle}`;
+
+const lookalikes = await Promise.all(
+  term.lookalikes.map(async ({ term: id, name, difference }) => ({
+    name: name ?? (await getEntry("terms", id!))!.data.name,
+    link: id && `${base}terms/${id}/`,
+    difference,
+  })),
+);
+---
+
+<Page title={`${term.name} (${term.domain}) - Full Stack Vocab`} description={term.meaning}>
+  <section class="example" aria-label="Live example">
+    <iframe
+      sandbox="allow-scripts"
+      src={example}
+      title={term.example.shows}></iframe>
+    <p>{term.example.instructions}</p>
+  </section>
+
+  <h1 class="term"><mark>{term.name}</mark></h1>
+  <p class="meaning">{term.meaning}</p>
+
+  <div class="columns">
+    <div>
+      <section>
+        <h2>Use it in a prompt</h2>
+        <div class="prompt">
+          <p>“<span id="prompt">{term.samplePrompt}</span>”</p>
+          <button id="copy" type="button" hidden>Copy prompt</button>
+          <span id="copy-result" role="status"></span>
+        </div>
+      </section>
+      <section>
+        <h2>Easily confused with</h2>
+        <dl>
+          {
+            lookalikes.map(({ name, link, difference }) => (
+              <div>
+                <dt>{link ? <a href={link}>{name}</a> : name}</dt>
+                <dd>{difference}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+      {
+        term.goodToKnow && (
+          <section>
+            <h2>Good to know</h2>
+            <p>{term.goodToKnow}</p>
+          </section>
+        )
+      }
+    </div>
+    <div>
+      <section>
+        <h2>You might describe it as</h2>
+        <ul class="phrases">
+          {term.phrases.map((phrase) => <li>“{phrase}”</li>)}
+        </ul>
+      </section>
+      <section>
+        <h2>Other names</h2>
+        <p>{term.otherNames.text}</p>
+      </section>
+      <section>
+        <h2>Sources</h2>
+        <ul class="sources">
+          {
+            term.sources.map(({ publisher, link }) => (
+              <li>
+                <a href={link}>{publisher}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <p class="report"><a href={reportLink}>Report a mistake</a></p>
+    </div>
+  </div>
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>("#copy")!;
+    const result = document.querySelector("#copy-result")!;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.querySelector("#prompt")!.textContent!);
+        result.textContent = "Copied";
+      } catch {
+        result.textContent = "Could not copy. Select the text instead.";
+      }
+    });
+  </script>
+</Page>

@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import Page from "../layouts/Page.astro";
+
+const terms = (await getCollection("terms")).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const groups = [...new Set(terms.map((term) => term.data.group))];
+const base = import.meta.env.BASE_URL;
+---
+
+<Page
+  title="Full Stack Vocab: find the word for what you want to build"
+  description="See web design words working, learn what they mean and use them in your next prompt."
+>
+  <h1>You can picture it. Find out what it’s called.</h1>
+  <p class="lead">See it working, learn the word, and use it in your next prompt.</p>
+  {
+    groups.map((group) => (
+      <section class="group">
+        <h2>{group}</h2>
+        <ul class="cards">
+          {terms
+            .filter((term) => term.data.group === group)
+            .map(({ id, data }) => (
+              <li class="card">
+                <img src={`${base}examples/${data.example.folder}/card.svg`} alt="" width="288" height="180" />
+                <h3>
+                  <a href={`${base}terms/${id}/`}>{data.name}</a>
+                </h3>
+                <p>{data.meaning}</p>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="note">Free to use. Every word is backed by at least three published sources.</p>
+</Page>

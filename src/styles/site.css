@@ -1,0 +1,314 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* 16px at 390 wide, 120px at 1440, in a straight line between them. */
+  --margin: clamp(16px, 9.905vw - 22.6px, 120px);
+  max-width: calc(1200px + 2 * var(--margin));
+  margin: 0 auto;
+  padding: 0 var(--margin) 80px;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-body);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  font: 700 20px/1.15 var(--font-heading);
+}
+
+/* Home */
+
+h1 {
+  max-width: 800px;
+  margin-top: 56px;
+  font: 700 36px/1.15 var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.group {
+  display: grid;
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.group h2 {
+  font: 700 28px/1.15 var(--font-heading);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(264px, 100%), 1fr));
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  background: var(--example);
+}
+
+.card h3 {
+  padding: 16px 16px 0;
+}
+
+.card p {
+  padding: 8px 16px 16px;
+  color: var(--muted);
+}
+
+/* The link covers the whole card. */
+.card a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+}
+
+.card:hover {
+  border-color: var(--control-edge);
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.card a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.note {
+  margin-top: 80px;
+  color: var(--muted);
+}
+
+/* Term */
+
+.example {
+  margin-top: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--example);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Every example is designed to fit this height, so nothing moves as it loads. */
+.example iframe {
+  display: block;
+  width: 100%;
+  height: 376px;
+  border: 0;
+}
+
+.example p {
+  max-width: 640px;
+  margin: 24px auto 0;
+  text-wrap: balance;
+}
+
+.term {
+  margin-top: 32px;
+}
+
+.term mark {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--highlighter);
+  color: inherit;
+}
+
+.meaning {
+  margin-top: 16px;
+  font-size: 20px;
+}
+
+.columns,
+.columns > div {
+  display: grid;
+  gap: 40px;
+}
+
+.columns {
+  margin-top: 40px;
+}
+
+.columns > div {
+  align-content: start;
+  min-width: 0;
+}
+
+.columns h2 {
+  margin-bottom: 8px;
+}
+
+.prompt {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.prompt button {
+  min-height: 44px;
+  margin: 16px 12px 0 0;
+  padding: 0 15px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font: 600 16px/1.5 var(--font-body);
+  cursor: pointer;
+}
+
+/* Only for a mouse: after a tap, a phone would keep the hover color. */
+@media (hover: hover) {
+  .prompt button:hover {
+    background: var(--accent-soft);
+  }
+}
+
+dl {
+  display: grid;
+  gap: 16px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+.phrases {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.sources a,
+.report a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  h1 {
+    margin-top: 80px;
+    font-size: 56px;
+  }
+
+  .group {
+    grid-template-columns: 264px 1fr;
+    margin-top: 80px;
+  }
+
+  .example {
+    margin-top: 32px;
+  }
+
+  .term {
+    margin-top: 48px;
+  }
+
+  .columns {
+    grid-template-columns: 700fr 396fr;
+    column-gap: 104px;
+    margin-top: 56px;
+  }
+
+  .prompt {
+    padding: 24px;
+  }
+}

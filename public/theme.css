@@ -1,0 +1,20 @@
+/* Colors and fonts, named once for the site and for every example. */
+
+:root {
+  color-scheme: light;
+
+  --page: #fafaf7;
+  --surface: #ffffff;
+  --ink: #1b1d21;
+  --muted: #555a63;
+  --line: #deddd5;
+  --control-edge: #7a7d85;
+  --skeleton: #d3d5dc;
+  --example: #e9edf6;
+  --accent: #1d4ed8;
+  --accent-soft: #e3eafd;
+  --highlighter: #ffe27a;
+
+  --font-heading: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}

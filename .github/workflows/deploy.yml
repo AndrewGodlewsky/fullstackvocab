@@ -1,13 +1,14 @@
 name: Check and deploy
 
-# Every pull request and every push to main checks the site. A push to main, or
-# a run started by hand on main, also publishes it to https://fullstackvocab.com.
+# Every pull request and every push to main builds, checks and tests the site. A
+# push to main, or a run started by hand on main, also publishes it to
+# https://fullstackvocab.com.
 #
 # The two jobs are kept apart on purpose:
 #
-# - check runs the repository's code, so it holds no secret.
+# - check runs the repository's code and its packages, so it holds no secret.
 # - deploy holds the Cloudflare key, so it never checks out the repository. It
-#   takes the checked files as an artifact, and all it runs is in this file.
+#   takes the built files as an artifact, and all it runs is in this file.
 
 on:
   push:
@@ -20,7 +21,7 @@ permissions: {}
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -28,13 +29,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check the site
-        run: node scripts/check-site.mjs
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Build, check and test the site
+        run: npm run check
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
-          path: site
+          path: dist
           if-no-files-found: error
           retention-days: 7
 
@@ -72,13 +80,19 @@ jobs:
         # The settings are here and not in the repository, because a wrangler
         # file can name a build command, which would run with the key.
         run: |
+          # An example gets both policies, joined by a comma, and must obey both. So
+          # it stays cut off from the site even when it is opened directly.
           cat > site/_headers <<'END'
           /*
-            Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+            Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
             X-Content-Type-Options: nosniff
-            X-Frame-Options: DENY
+            X-Frame-Options: SAMEORIGIN
             Referrer-Policy: no-referrer
             Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+          /preview/*
+            X-Robots-Tag: noindex
+          /preview/examples/*
+            Content-Security-Policy: sandbox allow-scripts
           END
           echo "$GITHUB_SHA" > site/version.txt
           cat > wrangler.json <<'END'

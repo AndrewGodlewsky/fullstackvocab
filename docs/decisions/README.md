@@ -30,3 +30,4 @@ Keep the status in the file and the index the same.
 | [0001](0001-project-workflow.md) | Keep the project workflow in this repository | accepted; merge rule superseded by [0003](0003-merge-without-asking.md) | 2026-12-30 |
 | [0002](0002-design-in-openpencil.md) | Design the website in OpenPencil | accepted | 2026-12-30 |
 | [0003](0003-merge-without-asking.md) | Merge proven work without asking | accepted | 2026-12-31 |
+| [0004](0004-build-with-astro.md) | Build the site with Astro and sandboxed examples | accepted | 2026-12-31 |
