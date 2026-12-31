@@ -11,9 +11,9 @@ an untracked `WORKTREE.md`.
 
 - fullstackvocab is a website that teaches people the vocabulary of a domain,
   so they can tell an AI accurately what they want built in that domain.
-- Status: planning. There is no application code and no stack has been chosen.
-  Do not scaffold an app, pick a framework or add dependencies until the owner
-  has approved a plan.
+- Status: planning. No stack has been chosen. A holding page of plain HTML and
+  CSS exists in `site/`. Do not scaffold an app, pick a framework or add
+  dependencies until the owner has approved a plan.
 - Project skills come from the huhhb hub. `.huhhb/manifest.lock` records their
   versions and file hashes. Do not hand-edit files the hub installed.
 - The owner starts every hub operation by typing its command (for example
@@ -50,9 +50,12 @@ an untracked `WORKTREE.md`.
 
 ## Checks
 
-- None yet. No install, run, test, lint or build command exists in this
-  repository. When the stack is chosen, list each command here with the file
-  that defines it.
+- `node scripts/check-site.mjs` checks the pages in `site/`. It needs only
+  Node. It is defined in `scripts/check-site.mjs`.
+- `.github/workflows/deploy.yml` runs that check on every pull request, and
+  publishes `site/` to https://fullstackvocab.com on every push to `main`.
+- No install, run, test, lint or build command exists yet. When the stack is
+  chosen, list each command here with the file that defines it.
 
 ## Working rules
 
@@ -66,6 +69,10 @@ an untracked `WORKTREE.md`.
   workflow covers drafts, which carry `Status: draft`, and short plans that can
   stay in chat.
 - Report a missing or unverified command instead of guessing.
+- When the owner has to do something, give numbered steps, one action each, with
+  the exact page, button or command. Then list the results to send back and what
+  each should look like. Say which values are secret and must never be pasted
+  into a chat, an issue or a file.
 
 ## Exceptions
 

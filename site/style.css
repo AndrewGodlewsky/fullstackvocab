@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  --background: #fafaf7;
+  --text: #1b1d21;
+  --muted: #555a63;
+  --accent: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141518;
+    --text: #ededee;
+    --muted: #a8adb7;
+    --accent: #8fb4ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 2rem 1.5rem;
+  background: var(--background);
+  color: var(--muted);
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(2.25rem, 9vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.lead {
+  color: var(--text);
+  font-size: 1.375rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
