@@ -1,0 +1,3 @@
+# Codex loads this file only after you mark the project as trusted.
+[mcp_servers.open-pencil]
+command = "openpencil-mcp"
