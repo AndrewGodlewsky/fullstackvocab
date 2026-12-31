@@ -21,6 +21,16 @@ an untracked `WORKTREE.md`.
 - This project supports Claude Code and Codex. Hub changes should target both,
   so check that the preview says `Target agents: codex,claude`. Claude Code
   skills go in `.claude/skills/` and Codex skills in `.agents/skills/`.
+- Design the website in OpenPencil, in `design/fullstackvocab.fig`, whichever
+  AI tool is in use. The OpenPencil desktop app must be running, and it can only
+  use folders the owner added under Settings > MCP > MCP folders.
+- Every tool runs the same local MCP server, `openpencil-mcp`, from the npm
+  package `@open-pencil/mcp`. The npm package that is itself named
+  `openpencil-mcp` is someone else's; do not install it.
+- Each tool reads the server setting from its own file: `.mcp.json` (Claude
+  Code, Grok), `.codex/config.toml` (Codex) and `.agents/mcp_config.json`
+  (Antigravity, for Gemini). Keep them the same. For another tool, add its
+  project-level file, not a global setting.
 
 ## Workflow
 

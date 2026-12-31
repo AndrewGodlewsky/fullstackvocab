@@ -1,2 +1,4 @@
 # huhhb verifies installed files by hash, so keep LF line endings on Windows.
 * text=auto eol=lf
+# OpenPencil design files are binary.
+*.fig binary
