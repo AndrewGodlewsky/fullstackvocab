@@ -18,9 +18,9 @@ an untracked `WORKTREE.md`.
   versions and file hashes. Do not hand-edit files the hub installed.
 - The owner starts every hub operation by typing its command (for example
   `/huhhb:huhhb-add NAME`) and approves the plan it prints.
-- Skills are installed for Claude Code only. The hub treats `AGENTS.md` as a
-  sign of Codex, so pass `--agents claude` to every hub add, update or remove.
-  Otherwise it also installs a copy of every skill for Codex.
+- This project supports Claude Code and Codex. Hub changes should target both,
+  so check that the preview says `Target agents: codex,claude`. Claude Code
+  skills go in `.claude/skills/` and Codex skills in `.agents/skills/`.
 
 ## Checks
 
