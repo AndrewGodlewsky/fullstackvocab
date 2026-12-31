@@ -28,3 +28,4 @@ Keep the status in the file and the index the same.
 | Number | Decision | Status | Date |
 |---|---|---|---|
 | [0001](0001-project-workflow.md) | Keep the project workflow in this repository | accepted | 2026-12-30 |
+| [0002](0002-design-in-openpencil.md) | Design the website in OpenPencil | accepted | 2026-12-30 |

@@ -22,8 +22,9 @@ an untracked `WORKTREE.md`.
   so check that the preview says `Target agents: codex,claude`. Claude Code
   skills go in `.claude/skills/` and Codex skills in `.agents/skills/`.
 - Design the website in OpenPencil, in `design/fullstackvocab.fig`, whichever
-  AI tool is in use. The OpenPencil desktop app must be running, and it can only
-  use folders the owner added under Settings > MCP > MCP folders.
+  AI tool is in use. The OpenPencil desktop app must be running. Agents can only
+  use the folders the owner added under Settings > MCP > MCP folders (only the
+  home folder if none were added). Restart the app after adding one.
 - Every tool runs the same local MCP server, `openpencil-mcp`, from the npm
   package `@open-pencil/mcp`. The npm package that is itself named
   `openpencil-mcp` is someone else's; do not install it.
