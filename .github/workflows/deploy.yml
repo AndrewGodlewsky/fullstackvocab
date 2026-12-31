@@ -1,0 +1,142 @@
+name: Check and deploy
+
+# Every pull request and every push to main checks the site. A push to main, or
+# a run started by hand on main, also publishes it to https://fullstackvocab.com.
+#
+# The two jobs are kept apart on purpose:
+#
+# - check runs the repository's code, so it holds no secret.
+# - deploy holds the Cloudflare key, so it never checks out the repository. It
+#   takes the checked files as an artifact, and all it runs is in this file.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the site
+        run: node scripts/check-site.mjs
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: deploy
+    permissions: {}
+    concurrency:
+      # Deploys take turns. queue: max keeps every waiting one; the default
+      # would cancel a waiting deploy when another arrives.
+      group: deploy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+
+      - name: Refuse control files and symlinks
+        # The check job refuses these too, but repository code can change that
+        # job's result. This step cannot be changed from outside this file.
+        run: |
+          found=$(find site \( -type l -o -name _worker.js -o -name _headers -o -name _redirects -o -name _routes.json \) -print)
+          if [ -n "$found" ]; then
+            echo "Refused, only static files are published:"
+            echo "$found"
+            exit 1
+          fi
+
+      - name: Write the headers, the version and the Cloudflare settings
+        # The settings are here and not in the repository, because a wrangler
+        # file can name a build command, which would run with the key.
+        run: |
+          cat > site/_headers <<'END'
+          /*
+            Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+            X-Content-Type-Options: nosniff
+            X-Frame-Options: DENY
+            Referrer-Policy: no-referrer
+            Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+          END
+          echo "$GITHUB_SHA" > site/version.txt
+          cat > wrangler.json <<'END'
+          {
+            "name": "fullstackvocab",
+            "compatibility_date": "2026-10-28",
+            "workers_dev": false,
+            "preview_urls": false,
+            "send_metrics": false,
+            "routes": [
+              { "pattern": "fullstackvocab.com", "custom_domain": true },
+              { "pattern": "www.fullstackvocab.com", "custom_domain": true }
+            ],
+            "assets": {
+              "directory": "./site",
+              "not_found_handling": "404-page"
+            }
+          }
+          END
+
+      - name: Check that this is still the newest commit on main
+        # An older run must not replace a newer one's site. The repository is
+        # public, so git needs no credential here.
+        id: newest
+        run: |
+          line=$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main)
+          head=${line%%[[:space:]]*}
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "newest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published: main has moved on from $GITHUB_SHA to $head, whose own run publishes it."
+          fi
+
+      - name: Publish to Cloudflare
+        if: steps.newest.outputs.newest == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # --before makes npm pick every package as the registry stood on that
+        # date, and --ignore-scripts runs none of their install scripts.
+        run: >-
+          npm exec --yes --ignore-scripts --before=2026-10-29
+          --package=wrangler@4.155.0 --
+          wrangler deploy --config wrangler.json
+
+      - name: Check that the live site shows this commit
+        if: steps.newest.outputs.newest == 'true'
+        run: |
+          deadline=$((SECONDS + 120))
+          while true; do
+            live=$(curl --silent --show-error --fail --max-time 10 https://fullstackvocab.com/version.txt) || true
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "https://fullstackvocab.com shows $GITHUB_SHA."
+              exit 0
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::https://fullstackvocab.com/version.txt does not show $GITHUB_SHA after 2 minutes."
+              exit 1
+            fi
+            sleep 5
+          done
