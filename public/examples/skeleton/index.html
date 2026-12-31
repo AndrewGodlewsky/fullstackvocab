@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Skeleton example - Full Stack Vocab</title>
+  <meta name="description" content="A list of people that loads behind a skeleton or a spinner.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main data-showing="list">
+    <fieldset>
+      <legend>While the list loads, show</legend>
+      <label><input type="radio" name="kind" value="skeleton" checked>Skeleton</label>
+      <label><input type="radio" name="kind" value="spinner">Spinner</label>
+    </fieldset>
+    <div class="card">
+      <div class="top">
+        <h1>Team</h1>
+        <button type="button">Load again</button>
+      </div>
+      <div class="content">
+        <ul>
+          <li>
+            <div class="person">
+              <img src="ana.svg" alt="" width="48" height="48">
+              <div><p class="name">Ana Ruiz</p><p class="role">Product designer</p></div>
+            </div>
+            <div class="shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+          </li>
+          <li>
+            <div class="person">
+              <img src="ben.svg" alt="" width="48" height="48">
+              <div><p class="name">Ben Okafor</p><p class="role">Web developer</p></div>
+            </div>
+            <div class="shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+          </li>
+          <li>
+            <div class="person">
+              <img src="mei.svg" alt="" width="48" height="48">
+              <div><p class="name">Mei Tanaka</p><p class="role">Support lead</p></div>
+            </div>
+            <div class="shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+          </li>
+        </ul>
+        <div class="spinner" aria-hidden="true"><span></span>Loading</div>
+      </div>
+    </div>
+    <p class="hidden" role="status"></p>
+  </main>
+</body>
+</html>

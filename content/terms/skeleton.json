@@ -1,0 +1,60 @@
+{
+  "name": "Skeleton",
+  "domain": "web design",
+  "group": "Tell people what is happening",
+  "tags": ["loading", "feedback"],
+  "phrases": [
+    "grey boxes while the page loads",
+    "fake version of the page before the real one shows up",
+    "loading but not a spinning circle",
+    "stop the page jumping when the data arrives"
+  ],
+  "meaning": "Plain shapes, usually grey, that hold the place of content until it arrives.",
+  "otherNames": {
+    "names": ["Skeleton state", "Skeleton screen", "Shimmer"],
+    "text": "“Skeleton state” (Carbon). “Skeleton screen” and, for phone apps, “Shimmer” (Fluent 2, which also says “skeleton”)."
+  },
+  "lookalikes": [
+    {
+      "name": "Spinner",
+      "difference": "A turning circle. It says “wait”, but not what is coming."
+    },
+    {
+      "name": "Empty state",
+      "difference": "There is nothing to show. A skeleton means it is on its way."
+    }
+  ],
+  "samplePrompt": "While the orders table loads, show a skeleton with five rows in the same layout as the real table. Do not use a spinner.",
+  "example": {
+    "folder": "skeleton",
+    "shows": "A list of three people, each with a photo, a name and a line of text.",
+    "instructions": "Press “Load again”. Grey shapes appear in the same places, then turn into the real list. Switch to “Spinner” to see the same wait without them."
+  },
+  "sources": [
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/components/skeleton/",
+      "read": "2026-12-31",
+      "quote": "Provide a placeholder while you wait for content to load, or to visualize content that doesn't exist yet."
+    },
+    {
+      "publisher": "Fluent 2",
+      "link": "https://fluent2.microsoft.design/components/web/react/core/skeleton/usage/",
+      "read": "2026-12-31",
+      "quote": "A skeleton lets people know that a section of content is loading without blocking other parts of the page."
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/patterns/loading",
+      "read": "2026-12-31",
+      "quote": "Skeleton states are simplified versions of components used on an initial page load"
+    },
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/product/components/skeleton-text/",
+      "read": "2026-12-31",
+      "quote": "SkeletonText shows a placeholder for loading text to improve perceived performance."
+    }
+  ],
+  "aiSuggested": false
+}

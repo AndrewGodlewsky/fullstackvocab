@@ -14,3 +14,9 @@ Thumbs.db
 # Personal Claude Code settings
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Built site, generated types and test output
+dist/
+.astro/
+.tmp/
+test-results/
