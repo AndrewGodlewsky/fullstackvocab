@@ -1,6 +1,6 @@
 # 0001: Keep the project workflow in this repository
 
-- **Status:** accepted
+- **Status:** accepted; merge rule superseded by [0003](0003-merge-without-asking.md)
 - **Date:** 2026-12-30
 
 ## Context

@@ -1,8 +1,11 @@
 # Trust score
 
 A number from 1 to 5 that sums up the evidence for one version of the work. It
-is not a probability that the work is right, and it is not permission to merge.
-The [workflow](README.md) says who scores, when, and what happens next.
+is not a probability that the work is right, and it is not enough to merge.
+Scored work can be
+[merged without asking](README.md#finish-and-merge-without-asking) only at a 5,
+and the GitHub check must pass too. The [workflow](README.md) says who scores,
+when, and what happens next.
 
 ## Before you score
 
@@ -42,7 +45,7 @@ Answer the questions in order. Stop at the first one that gives a score.
 | 1 | Cannot judge | There is no fair way to tell |
 | 2 | Falls short | A check failed, a criterion is not met, or a big deviation is unresolved |
 | 3 | Unproven | No check or criterion is known to fail, but proof is missing or an important finding is open |
-| 4 | Ready | Everything is proven; only minor findings remain |
+| 4 | Nearly ready | Everything is proven; only minor findings remain. Fix them or ask before merging |
 | 5 | Clean | Everything is proven and the review found nothing to fix |
 
 ## Reading the questions the same way

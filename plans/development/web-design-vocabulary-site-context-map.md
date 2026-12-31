@@ -88,7 +88,7 @@ graph TD
 | content | Without good terms there is no site | resolved | Web design only at first, 200 or more terms |
 | rollout | 200 finished examples at once would delay all feedback | resolved | Launch with 50, then add about 50 at a time |
 | term-record | Search, pages, practice and the pipeline share it | resolved | Fields: name, other names, everyday phrases, one-line meaning, example, lookalikes, group, tags, sources with dates, sample prompt |
-| entry-rule | Keeps out filler and invented words | resolved | 3 independent published sources, and it names something you would ask an AI to build or change |
+| entry-rule | Keeps out filler and invented words | resolved | 3 independent published sources, and it names something you would ask an AI to build or change. An AI may suggest words to look for, if 3 publishers then back the word up. Label those words. |
 | sources | The pipeline needs somewhere to look | resolved | Web standards, MDN, public design systems, accessibility guides. Meanings in our own words, with links. |
 | source-rules | Each site has its own terms for reuse and automated reading | needs-research | Read the license, terms and robots.txt of each source before the first run |
 | batch-review | The owner approves content until the pipeline is trusted | resolved | An AI drafts, a separate AI reviews, the owner approves about 10 terms at a time in a preview |
@@ -109,7 +109,7 @@ graph TD
 | off-limits | Otherwise it could remove its own limits | resolved | Spending cap, required checks, access keys and protection of main |
 | pipeline-identity | GitHub must be able to enforce those limits | needs-research | Read GitHub docs on app permissions and rulesets; use an account that is not the owner's |
 | repair | A bad release needs a way back | resolved | The pipeline repairs the live site for up to 30 minutes, then the last working version is restored |
-| rule-change | AGENTS.md and decision 0001 say the owner approves every merge | resolved | A new decision record limited to this pipeline, accepted before the trust gate opens |
+| rule-change | Decision 0003 lets agents merge proven work without asking, but does not cover this pipeline | resolved | A new decision record limited to this pipeline, accepted before the trust gate opens |
 | untrusted-text | Web pages and visitor searches could contain instructions aimed at the AI | resolved | treat as data only; the step that reads them has no keys and cannot publish |
 | summary | The owner's view of what it did | resolved | Sent to chat after each run with 5 random terms to check. A serious error closes the trust gate. Uses a Discord channel. |
 

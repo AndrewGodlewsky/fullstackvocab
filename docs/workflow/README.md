@@ -17,19 +17,20 @@ branch to `main`, the official version. A *slug* is a short hyphenated name.
 | Large | Several units, or anything hard to undo: data, sign-in, payments, publishing, new dependencies, hosting | An approved written plan, one brief per unit, and a [decision record](../decisions/README.md) for each big choice |
 
 When unsure, use the larger size. Changing what a rule or a definition means is
-never tiny. The owner approves every merge, tiny ones included.
+never tiny. A tiny change can be merged without asking only if it also had an
+[independent review](#finish-and-merge-without-asking).
 
 Installing, updating or removing hub packages is different: the owner's approval
 of the printed hub plan replaces the plan, brief, review and score. The
 owner then runs `/huhhb:huhhb-status`, and the coordinator checks its output and
-the diff.
+the diff. The owner approves the merge.
 
 ## Who does what
 
 | Role | Job |
 |---|---|
-| Owner | Sets goals. Approves plans, changes to acceptance criteria, and merges. |
-| Coordinator | The main session the owner talks to. Scopes, plans, writes briefs, starts workers, scores and reports. |
+| Owner | Sets goals. Approves plans and changes to acceptance criteria. Decides [what agents must ask about](#finish-and-merge-without-asking). |
+| Coordinator | The main session the owner talks to. Scopes, plans, writes briefs, starts workers, scores, merges and reports. |
 | builder | Writes code and tests for one brief. |
 | docs-writer | Writes documentation for one brief. |
 | reviewer | Checks one diff, read-only. Did not do the work and does not give the score. |
@@ -85,26 +86,79 @@ Workers have not seen the chat, so the brief must stand alone.
    the owner the score, the reasons and what was not verified. For large work,
    score each unit. If one pull request holds several units, also review and
    score them together against all their briefs, and record that score.
-7. **Rework or merge.** Work scored 1, 2 or 3 needs [rework](#rework). A score of
-   4 or 5 is ready for the owner. When the owner asks for a commit and pull
-   request, fill in the
-   [pull request template](../../.github/pull_request_template.md). The owner
-   approves the merge; a score never merges anything.
+7. **Rework or merge.** Work scored 1, 2 or 3 needs [rework](#rework). For a 4,
+   fix the minor findings, then review and score again, or ask the owner. For a
+   5, follow [Finish and merge without asking](#finish-and-merge-without-asking).
+   Fill in the [pull request template](../../.github/pull_request_template.md).
 8. **Learn.** Add a lesson or mistake only if it is worth reusing. Record big
    choices as decisions. Adding to a branch that is already scored voids the
    score, so do it before the final review or on the next branch.
 
+## Finish and merge without asking
+
+The owner approved this rule in
+[decision 0003](../decisions/0003-merge-without-asking.md):
+
+> When work is finished, commit it, push it and open a pull request without
+> asking. Merge it without asking when every criterion is met, the GitHub check
+> passes and an independent review has no open findings. Merging to `main`
+> publishes the site.
+
+Still stop and ask the owner about:
+
+1. Plans, before anything is built.
+2. Matters of taste, such as designs or whether entries are useful.
+3. Risky changes: spending money, new dependencies, keys and access, collecting
+   visitor data, deleting things that are hard to get back, or changing these
+   rules.
+4. Anything that fails a check or review and cannot be fixed in two tries.
+
+How to apply it:
+
+- Only the coordinator merges. Workers never merge, and commit or push only when
+  their brief quotes the owner approving that exact action.
+- Ask once. If the owner approved a plan or request that names a specific risky
+  change (item 3), do not ask about that change again before merging. A risky
+  change the owner was not told about still needs asking.
+- Taste (item 2) is judged on the finished result, so approving a plan does not
+  cover it.
+- "These rules" (item 3) means `AGENTS.md`, `docs/workflow/`, `docs/decisions/`,
+  the role files, and the GitHub check (`.github/workflows/deploy.yml` and
+  `scripts/check-site.mjs`). Changing any of them is a risky change.
+- An approved plan, with its brief, can be committed and opened as a pull request
+  without asking. To merge it without asking, it needs the independent review
+  and the GitHub check, but no score.
+- A tiny change needs the independent review, but no brief or score.
+- If the work has no brief (a tiny change or a plan), the review request says what
+  must be true and which files may change. That stands in for the brief.
+- Any other work must score 5 to be merged without asking. The score alone is not
+  enough: the GitHub check must pass too.
+- The GitHub check is the `check` job in
+  [deploy.yml](../../.github/workflows/deploy.yml).
+- After merging, the coordinator checks that the deploy run passed and tells the
+  owner what was merged.
+
+The rule does not cover:
+
+- **Hub packages:** the owner starts every hub operation, approves its plan and
+  approves the merge. Commits, pushes and pull requests for hub changes also wait
+  for the owner.
+- **The planned monthly pipeline:** it must pass its
+  [trust gate](../../plans/development/web-design-vocabulary-site-context-map.md#pipeline)
+  and needs its own decision record.
+
 ## Rework
 
 - Send the same brief with only the failed items (checks, criteria, deviations
-  and important findings) and the evidence for each. The worker fixes only those.
+  and findings, minor ones too) and the evidence for each. The worker fixes only
+  those.
 - If nothing failed and only proof is missing (a check not run, a review not
   finished, the owner's judgment not given), do not change the work. Get the
   proof for the same version and score it again.
 - Review and score the changed version again. A fix can cause new problems.
-- If two rework rounds in a row leave the score no higher than it was before
-  them, stop. Name the assumption the attempts share and bring the owner
-  options.
+- If two rework rounds do not fix a failed check or review, stop. A review with
+  any open finding counts as failed. Name the assumption the attempts share and
+  bring the owner options.
 - If criteria were not written before building, or a needed check cannot run,
   more building will not fix that. Stop and ask the owner how to proceed.
 
@@ -126,5 +180,6 @@ An invented example. Nothing in it exists in this repository.
    item.
 7. The docs-writer adds the definition. A reviewer checks the new version and
    finds nothing to fix. The coordinator scores it 5.
-8. The owner asks for a commit and a pull request, reads it, and approves the
-   merge. Nothing was worth logging, so nothing is added.
+8. The coordinator commits the work and opens a pull request. The GitHub check
+   passes, so it merges, checks that the deploy run passed and tells the owner
+   what was merged. Nothing was worth logging, so nothing is added.

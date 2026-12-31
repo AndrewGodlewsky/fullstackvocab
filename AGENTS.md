@@ -45,8 +45,17 @@ an untracked `WORKTREE.md`.
   read-only). They are defined in `.claude/agents/` and `.codex/agents/`;
   change both versions of a role together.
 - Record big choices in [docs/decisions/](docs/decisions/README.md).
-- The owner approves every plan and every merge. A trust score is advice only:
-  it never approves or merges anything.
+- The owner approves every plan.
+- When work is finished, the coordinator (the main session) commits it, pushes it
+  and opens a pull request without asking. It merges without asking only when
+  every criterion is met, the GitHub check passes and an independent review has
+  no open findings. A trust score alone is never enough.
+- Before committing or merging, read
+  [Finish and merge without asking](docs/workflow/README.md#finish-and-merge-without-asking).
+  It lists what to ask the owner about first and what the rule does not cover,
+  such as hub packages.
+- Workers never merge. They commit or push only when their brief quotes the owner
+  approving that exact action.
 
 ## Checks
 
@@ -61,10 +70,9 @@ an untracked `WORKTREE.md`.
 
 - This GitHub repository is public. Never commit secrets, `.env` files,
   personal data or content from private or internal repositories.
-- Work on a feature branch, never directly on `main`. Commit, push and open
-  PRs only when the owner asks.
+- Work on a feature branch, never directly on `main`.
 - `main` is protected on GitHub, so changes reach it only through a pull
-  request.
+  request whose `check` job passed.
 - Save approved plans in `plans/development/` as `YYYY-MM-DD-<slug>.md`. The
   workflow covers drafts, which carry `Status: draft`, and short plans that can
   stay in chat.
