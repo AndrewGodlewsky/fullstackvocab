@@ -69,6 +69,10 @@ an untracked `WORKTREE.md`.
   workflow covers drafts, which carry `Status: draft`, and short plans that can
   stay in chat.
 - Report a missing or unverified command instead of guessing.
+- When the owner has to do something, give numbered steps, one action each, with
+  the exact page, button or command. Then list the results to send back and what
+  each should look like. Say which values are secret and must never be pasted
+  into a chat, an issue or a file.
 
 ## Exceptions
 
