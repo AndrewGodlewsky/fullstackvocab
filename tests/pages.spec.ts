@@ -4,7 +4,7 @@
 
 import type { Frame, Locator, Page } from "@playwright/test";
 import { GROUPS } from "../src/terms.mjs";
-import { examplePage, expect, expectAccessible, HOME, openTerm, stopWaits, style, termPage, TERMS, test } from "./setup.ts";
+import { examplePage, expect, expectAccessible, HOME, openTerm, SEARCH, searchPage, stopWaits, style, termPage, TERMS, test } from "./setup.ts";
 
 const TERM = termPage("skeleton");
 const EXAMPLE = examplePage("skeleton");
@@ -38,7 +38,7 @@ async function expectShowing(page: Page, showing: Showing) {
   await expect(turning).toBeVisible({ visible: showing === "spinner" });
 }
 
-for (const path of ["/", HOME, EXAMPLE]) {
+for (const path of ["/", HOME, SEARCH, EXAMPLE]) {
   test(`${path} never scrolls sideways and loads without an error`, async ({ page }) => {
     const { width, height } = page.viewportSize()!;
     await page.goto(path);
@@ -135,10 +135,13 @@ for (const [id, term] of TERMS) {
   });
 }
 
-test("the card on the home page opens the term", async ({ page }) => {
-  await page.goto(HOME);
-  await page.getByRole("link", { name: "Skeleton" }).click();
-  await expect(page).toHaveURL(TERM);
+test("every card on the home page opens its term", async ({ page }) => {
+  for (const [id, { name }] of TERMS) {
+    await page.goto(HOME);
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(termPage(id));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  }
 });
 
 // The phone test taps; the computer test clicks.
@@ -296,7 +299,7 @@ test("the report link opens a new issue with the term's name", async ({ page }) 
 });
 
 test("the preview asks not to be listed, and the holding page does not", async ({ page }) => {
-  for (const path of [HOME, ...TERMS.flatMap(([id]) => [termPage(id), examplePage(id)])]) {
+  for (const path of [HOME, SEARCH, ...TERMS.flatMap(([id]) => [termPage(id), examplePage(id)])]) {
     const response = await page.goto(path);
     expect(response!.headers()["x-robots-tag"]).toBe("noindex");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
@@ -379,7 +382,7 @@ async function tabThrough(page: Page, count: number) {
   return stops;
 }
 
-test("the home page and Skeleton have the controls they should, in order", async ({ page }) => {
+test("the home page, the results and Skeleton have the controls they should, in order", async ({ page }) => {
   const names = async (count: number) => {
     const stops = await tabThrough(page, count);
     expect(stops.filter(({ outlined }) => !outlined)).toEqual([]);
@@ -387,7 +390,17 @@ test("the home page and Skeleton have the controls they should, in order", async
   };
   await page.goto(HOME);
   const cards = await page.locator("h3").allInnerTexts();
-  expect(await names(2 + TERMS.length)).toEqual(["Full Stack Vocab", "Browse", ...cards]);
+  const box = ["Full Stack Vocab", "Browse", "What does it look like, or what does it do?", "Find the word"];
+  const tries = ["“dropdown you can type in”", "“too many options on one screen”"];
+  expect(await names(6 + TERMS.length)).toEqual([...box, ...tries, ...cards]);
+
+  await page.goto(searchPage("little box that pops up and goes away"));
+  await expect(page.getByRole("heading", { name: "Popover" })).toBeVisible();
+  expect(await names(6)).toEqual([...box, "Try it and learn it", "Popover"]);
+  await page.goto(searchPage("xyzzy"));
+  await page.reload(); // Starts from the top again: only the part after the # changed.
+  await expect(page.getByText("No word matches that yet.")).toBeVisible();
+  expect(await names(5)).toEqual([...box, "Browse every word"]);
 
   await page.goto(TERM);
   const publishers = term.sources.map(({ publisher }) => publisher);

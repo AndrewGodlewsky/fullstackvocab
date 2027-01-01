@@ -1,0 +1,124 @@
+---
+import { getCollection } from "astro:content";
+import SearchBox from "../../components/SearchBox.astro";
+import Page from "../../layouts/Page.astro";
+
+const base = import.meta.env.BASE_URL;
+// What the search needs to know, sent with the page because the search runs in the
+// browser.
+const terms = Object.fromEntries(
+  (await getCollection("terms")).map(({ id, data }) => {
+    const { name, otherNames, phrases, tags, meaning, example } = data;
+    const links = { link: `${base}terms/${id}/`, picture: `${base}examples/${example.folder}/card.svg` };
+    return [id, { name, otherNames: { names: otherNames.names }, phrases, tags, meaning, ...links }];
+  }),
+);
+---
+
+<Page title="Search - Full Stack Vocab" description="Find a web design word by describing what it looks like or what it does.">
+  <h1 class="hidden">Search</h1>
+  <SearchBox />
+
+  <div role="status">
+    <p id="summary" class="hidden"></p>
+    <p id="message"></p>
+  </div>
+  <p id="browse" hidden><a href={base}>Browse every word</a></p>
+  <noscript>
+    <p class="no-script">Search needs JavaScript. <a href={base}>Browse every word</a> instead.</p>
+  </noscript>
+
+  <section id="best" class="result" hidden>
+    <h2>Best match</h2>
+    <div class="best">
+      <img alt="" width="288" height="180" />
+      <div>
+        <h3></h3>
+        <p class="meaning"></p>
+        <div id="why">
+          <h4>Why this matched your words</h4>
+          <p></p>
+        </div>
+        <a class="main-button">Try it and learn it</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="others" class="result" hidden>
+    <h2>Did you mean</h2>
+    <ul></ul>
+  </section>
+
+  <template id="other">
+    <li class="card">
+      <img alt="" width="288" height="180" />
+      <h3><a></a></h3>
+      <p></p>
+    </li>
+  </template>
+  <template id="terms">{JSON.stringify(terms)}</template>
+
+  <script>
+    import { createSearch } from "../../search.mjs";
+
+    type Term = Parameters<typeof createSearch>[0][string] & { link: string; picture: string };
+
+    const find = <Found extends Element = HTMLElement>(selector: string, within: ParentNode = document) =>
+      within.querySelector<Found>(selector)!;
+    const inside = (id: string) => find<HTMLTemplateElement>(id).content;
+
+    const terms: Record<string, Term> = JSON.parse(inside("#terms").textContent!);
+    const search = createSearch(terms);
+    const best = find("#best");
+    const others = find("#others");
+
+    // Only ever as text: what is typed is never read as HTML.
+    function fill(card: ParentNode, { name, meaning, link, picture }: Term) {
+      find<HTMLImageElement>("img", card).src = picture;
+      (card.querySelector("h3 a") ?? find("h3", card)).textContent = name;
+      find("p", card).textContent = meaning;
+      find<HTMLAnchorElement>("a", card).href = link;
+    }
+
+    function show() {
+      const typed = new URLSearchParams(location.hash.slice(1)).get("q")?.trim() ?? "";
+      find<HTMLInputElement>(".search input").value = typed;
+      document.title = `${typed && `“${typed}” - `}Search - Full Stack Vocab`;
+
+      const [first, ...rest] = search(typed);
+      const names = [first, ...rest].filter(Boolean).map(({ id }) => terms[id].name);
+      // Only screen readers get this line. It names the search, so that a second
+      // search with the same outcome is announced too.
+      find("#summary").textContent = typed && `Results for “${typed}”: ${names.join(", ") || "none"}.`;
+      find("#message").textContent = !typed
+        ? "Describe what you picture: what it looks like or what it does."
+        : first
+          ? ""
+          : "No word matches that yet. Try describing what it looks like or what it does.";
+      find("#browse").hidden = Boolean(first);
+
+      best.hidden = !first;
+      if (first) {
+        fill(best, terms[first.id]);
+        find("#why").hidden = !first.why;
+        const parts = (first.why ?? []).map(({ text, marked }) => {
+          const part = document.createElement(marked ? "mark" : "span");
+          part.textContent = text;
+          return part;
+        });
+        find("#why p").replaceChildren(...parts);
+      }
+
+      others.hidden = rest.length === 0;
+      const cards = rest.map(({ id }) => {
+        const card = inside("#other").cloneNode(true) as DocumentFragment;
+        fill(card, terms[id]);
+        return card;
+      });
+      find("ul", others).replaceChildren(...cards);
+    }
+
+    window.addEventListener("hashchange", show);
+    show();
+  </script>
+</Page>

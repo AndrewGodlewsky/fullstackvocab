@@ -19,6 +19,11 @@ test("the holding page's files are published unchanged", () => {
   }
 });
 
+test("the license of MiniSearch, which visitors download, is published with the site", () => {
+  const read = (file) => readFileSync(path.join(repository, file), "utf8").replace(/\r/g, "").trim();
+  assert.ok(read("dist/preview/licenses.txt").includes(read("node_modules/minisearch/LICENSE.txt")));
+});
+
 // Runs the site check on a copy of dist/ after `change` has edited it.
 function check(change) {
   const copy = mkdtempSync(path.join(tmpdir(), "site-"));
