@@ -7,6 +7,8 @@ import { readTerms } from "../src/terms.mjs";
 export { expect };
 
 export const HOME = "/preview/";
+export const SEARCH = `${HOME}search/`;
+export const searchPage = (description: string) => `${SEARCH}#${new URLSearchParams({ q: description })}`;
 export const termPage = (id: string) => `${HOME}terms/${id}/`;
 export const examplePage = (id: string) => `${HOME}examples/${id}/`;
 

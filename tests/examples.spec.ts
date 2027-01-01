@@ -493,6 +493,32 @@ test("step-indicator stays finished after a double click on Place order", async 
   }
 });
 
+test("step-indicator's buttons stay in place through every step", async ({ page }) => {
+  await openTerm(page, "step-indicator");
+  const example = page.frameLocator("iframe");
+  const next = example.locator(".next");
+  const back = example.locator(".back");
+  const places = async () => [(await box(next)).top, (await box(back)).top, (await box(back)).left];
+  // The site's own font, and a wide one like those of other computers.
+  for (const font of ["", "Verdana, 'DejaVu Sans'"]) {
+    await page.frames()[1].evaluate((name) => document.documentElement.style.setProperty("--font-body", name), font);
+    for (const width of [320, 340, 360, 375, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(example.getByRole("status")).toHaveText("2 of 4: Address");
+      await back.click();
+      await expect(example.getByRole("status")).toHaveText("1 of 4: Cart");
+      const first = await places();
+      for (const step of ["2 of 4: Address", "3 of 4: Payment", "4 of 4: Review", "All 4 steps done"]) {
+        await next.click();
+        await expect(example.getByRole("status")).toHaveText(step);
+        expect(await places(), `${step} at ${width} in ${font || "the site's font"}`).toEqual(first);
+      }
+      await back.click(); // Restart
+      await next.click();
+    }
+  }
+});
+
 test("step-indicator keeps the words of each button on one line", async ({ page }) => {
   await openTerm(page, "step-indicator");
   const next = page.frameLocator("iframe").locator(".next");

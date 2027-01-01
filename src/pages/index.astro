@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import SearchBox from "../components/SearchBox.astro";
 import Page from "../layouts/Page.astro";
 import { GROUPS } from "../terms.mjs";
 
@@ -12,7 +13,11 @@ const base = import.meta.env.BASE_URL;
   description="See web design words working, learn what they mean and use them in your next prompt."
 >
   <h1>You can picture it. Find out what it’s called.</h1>
-  <p class="lead">See it working, learn the word, and use it in your next prompt.</p>
+  <p class="lead">
+    <span class="search">Describe what you want in your own words.</span>{" "}
+    See it working, learn the word, and use it in your next prompt.
+  </p>
+  <SearchBox tries={["dropdown you can type in", "too many options on one screen"]} />
   {
     GROUPS.map((group) => (
       <section class="group">
