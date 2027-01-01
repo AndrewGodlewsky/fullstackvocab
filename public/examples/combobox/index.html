@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Combobox example - Full Stack Vocab</title>
+  <meta name="description" content="The same country field as a plain select and as a combobox.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="countries.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="fill">
+    <div class="card">
+      <h1>Where do you live?</h1>
+      <div class="columns">
+        <div class="field">
+          <label for="select">Country (plain select)</label>
+          <select id="select" autocomplete="country-name">
+            <option value="">Choose a country</option>
+          </select>
+        </div>
+        <div class="field combobox">
+          <label for="country">Country (combobox)</label>
+          <input id="country" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="countries" autocomplete="off" placeholder="Type a country">
+          <button type="button" tabindex="-1" aria-label="Show countries" aria-expanded="false" aria-controls="countries">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 5.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <div class="popup" hidden>
+            <p role="status"></p>
+            <ul id="countries" role="listbox" aria-label="Countries"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

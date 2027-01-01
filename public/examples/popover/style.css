@@ -1,0 +1,117 @@
+.comment {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+img {
+  display: block;
+  border-radius: 50%;
+}
+
+.by {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.writer {
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.help button {
+  width: 44px;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+
+/* The circle is smaller than the area that can be pressed. */
+.help button span {
+  display: block;
+  width: 24px;
+  margin: auto;
+  border: 1px solid var(--control-edge);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (hover: hover) {
+  .writer:hover {
+    background: none;
+    color: var(--ink);
+  }
+
+  .help button:hover {
+    background: var(--example);
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.writer, .help button) {
+    border: 0;
+  }
+}
+
+/* The script sets the place of both boxes. */
+[popover] {
+  inset: 0 auto auto 0;
+  margin: 0;
+  color: var(--ink);
+}
+
+#profile {
+  width: 240px;
+  max-width: calc(100vw - 16px);
+  padding: 16px;
+  border: 1px solid var(--control-edge);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 20px rgb(27 29 33 / 18%);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.person p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.follow {
+  width: 100%;
+  margin-top: 16px;
+}
+
+#tip {
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  overflow: visible;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 14px;
+}
+
+/* Fills the gap to the icon, so that the pointer can move onto the tooltip. */
+#tip::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+}

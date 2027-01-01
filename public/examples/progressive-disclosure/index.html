@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Progressive disclosure example - Full Stack Vocab</title>
+  <meta name="description" content="A delivery form that shows 14 fields at once, or only the 4 that everyone needs.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="fill">
+    <fieldset class="switch">
+      <legend>Show the form</legend>
+      <label><input type="radio" name="view" value="before">Before</label>
+      <label><input type="radio" name="view" value="after" checked>After</label>
+    </fieldset>
+    <div class="card">
+      <h1>Delivery</h1>
+      <div class="form">
+        <div class="fields">
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name"></div>
+          <div class="field"><label for="street">Street</label><input id="street" type="text" autocomplete="address-line1"></div>
+          <div class="field"><label for="city">City</label><input id="city" type="text" autocomplete="address-level2"></div>
+          <div class="field"><label for="postcode">Postcode</label><input id="postcode" type="text" autocomplete="postal-code"></div>
+        </div>
+        <button class="more" type="button" aria-expanded="false" aria-controls="notes">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m5.5 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Add delivery notes
+        </button>
+        <div class="fields" id="notes" hidden>
+          <div class="field"><label for="door">Door code</label><input id="door" type="text" autocomplete="off"></div>
+          <div class="field"><label for="floor">Floor</label><input id="floor" type="text" autocomplete="off"></div>
+          <div class="field"><label for="place">Safe place</label><input id="place" type="text" autocomplete="off"></div>
+          <div class="field"><label for="time">Best time</label><input id="time" type="text" autocomplete="off"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="gift" aria-expanded="false" aria-controls="gift-fields" autocomplete="off">This is a gift</label>
+        <div class="fields" id="gift-fields" hidden>
+          <div class="field"><label for="to">Gift for</label><input id="to" type="text" autocomplete="off"></div>
+          <div class="field"><label for="phone">Their phone</label><input id="phone" type="text" autocomplete="off"></div>
+          <div class="field"><label for="wrapping">Wrapping</label><input id="wrapping" type="text" autocomplete="off"></div>
+          <div class="field"><label for="ribbon">Ribbon</label><input id="ribbon" type="text" autocomplete="off"></div>
+          <div class="field"><label for="message">Card message</label><input id="message" type="text" autocomplete="off"></div>
+          <div class="field"><label for="from">From</label><input id="from" type="text" autocomplete="off"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

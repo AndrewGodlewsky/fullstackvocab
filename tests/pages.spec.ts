@@ -1,32 +1,16 @@
-// The pages in a real browser, served with the headers from deploy.yml. Every
-// test runs at computer size and at phone size with touch.
+// The pages in a real browser, served with the headers from deploy.yml, and
+// Skeleton's example. Every test runs at computer size and at phone size with
+// touch. The other examples are in examples.spec.ts.
 
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test as base, type Locator, type Page } from "@playwright/test";
-import term from "../content/terms/skeleton.json" with { type: "json" };
+import type { Frame, Locator, Page } from "@playwright/test";
+import { GROUPS } from "../src/terms.mjs";
+import { examplePage, expect, expectAccessible, HOME, openTerm, stopWaits, style, termPage, TERMS, test } from "./setup.ts";
 
-const HOME = "/preview/";
-const TERM = "/preview/terms/skeleton/";
-const EXAMPLE = "/preview/examples/skeleton/";
+const TERM = termPage("skeleton");
+const EXAMPLE = examplePage("skeleton");
+const term = TERMS.find(([id]) => id === "skeleton")![1];
 
-// Every test fails if the browser reports an error, which includes anything the
-// security policy blocks, on the page or in the example's frame.
-const test = base.extend<{ errors: string[] }>({
-  errors: [
-    async ({ page }, use) => {
-      const errors: string[] = [];
-      page.on("console", (message) => {
-        if (["error", "warning"].includes(message.type())) errors.push(message.text());
-      });
-      page.on("pageerror", (error) => errors.push(error.message));
-      await use(errors);
-      expect(errors).toEqual([]);
-    },
-    { auto: true },
-  ],
-});
-
-// The example's parts, inside its frame on the term page.
+// The parts of Skeleton's example, inside its frame on the term page.
 function parts(page: Page) {
   const frame = page.frameLocator("iframe");
   return {
@@ -54,48 +38,102 @@ async function expectShowing(page: Page, showing: Showing) {
   await expect(turning).toBeVisible({ visible: showing === "spinner" });
 }
 
-for (const path of ["/", HOME, TERM, EXAMPLE]) {
+for (const path of ["/", HOME, EXAMPLE]) {
   test(`${path} never scrolls sideways and loads without an error`, async ({ page }) => {
     const { width, height } = page.viewportSize()!;
     await page.goto(path);
     for (const size of [width, 320, 600, 899, 900, 1100]) {
       await page.setViewportSize({ width: size, height });
-      for (const frame of page.frames()) {
-        const wide = await frame.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        expect(wide, `${frame.url()} at ${size}`).toBeLessThanOrEqual(0);
-      }
-      if (path === TERM) {
-        const example = page.frames()[1];
-        const cut = await example.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
-        expect(cut, `the example is cut off at ${size}`).toBeLessThanOrEqual(0);
-      }
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(wide, `at ${size}`).toBeLessThanOrEqual(0);
     }
   });
 }
 
-test("the term page has every part of the entry, with the example, name and meaning first", async ({ page }) => {
-  await page.goto(TERM);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(term.name);
-  const text = await page.locator("main").innerText();
-  for (const part of [
-    ...term.phrases,
-    term.meaning,
-    ...term.lookalikes.flatMap(({ name, difference }) => [name, difference]),
-    term.otherNames.text,
-    term.samplePrompt,
-    term.example.instructions,
-  ]) {
-    expect(text).toContain(part);
+test("the home page shows every term in its group, in order, with its picture and meaning", async ({ page }) => {
+  await page.goto(HOME);
+  const groups = await page.locator(".group").evaluateAll((sections) =>
+    sections.map((section) => [
+      section.querySelector("h2")!.textContent,
+      [...section.querySelectorAll("h3")].map((heading) => heading.textContent!.trim()),
+    ]),
+  );
+  expect(groups).toEqual([
+    ["Tell people what is happening", ["Skeleton", "Empty state", "Toast"]],
+    ["Let people choose", ["Combobox", "Segmented control"]],
+    ["Show more without the clutter", ["Popover", "Progressive disclosure"]],
+    ["Guide people through a page", ["Step indicator", "Visual hierarchy", "Focus indicator"]],
+  ]);
+  expect(groups.map(([group]) => group)).toEqual(GROUPS);
+
+  for (const [id, { name, meaning, example }] of TERMS) {
+    const card = page.locator(".card").filter({ has: page.getByRole("heading", { name, exact: true }) });
+    await expect(card.getByRole("link")).toHaveAttribute("href", termPage(id));
+    await expect(card.locator("p")).toHaveText(meaning);
+    const picture = card.locator("img");
+    await expect(picture).toHaveAttribute("src", `${examplePage(example.folder)}card.svg`);
+    expect(await picture.evaluate((image: HTMLImageElement) => image.decode().then(() => image.naturalWidth))).toBeGreaterThan(0);
   }
-  for (const { publisher, link } of term.sources) {
-    await expect(page.getByRole("link", { name: publisher })).toHaveAttribute("href", link);
-  }
-  const top = async (locator: Locator) => (await locator.boundingBox())!.y;
-  const frame = page.locator("iframe");
-  await expect(frame).toHaveAttribute("title", term.example.shows);
-  expect(await top(frame)).toBeLessThan(await top(page.locator("h1")));
-  expect(await top(page.locator("h1"))).toBeLessThan(await top(page.locator(".meaning")));
 });
+
+for (const [id, term] of TERMS) {
+  test(`${id}: the page has every part of the entry, with the example, name and meaning first`, async ({ page }) => {
+    await page.goto(termPage(id));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(term.name);
+    const text = await page.locator("main").innerText();
+    for (const part of [
+      ...term.phrases,
+      term.meaning,
+      ...term.lookalikes.flatMap(({ name, difference }) => [name ?? "", difference]),
+      term.otherNames.text,
+      term.goodToKnow ?? "",
+      term.samplePrompt,
+      term.example.instructions,
+    ]) {
+      expect(text).toContain(part);
+    }
+    expect(text.includes("Good to know")).toBe(term.goodToKnow !== undefined);
+    expect(text.includes("An AI suggested this word. The sources above back it up.")).toBe(term.aiSuggested);
+
+    const sources = await page.locator(".sources a").evaluateAll((links) =>
+      links.map((link) => [link.textContent, link.getAttribute("href")]),
+    );
+    expect(sources).toEqual(
+      term.sources.map(({ publisher, page, link }) => [page ? `${publisher}: ${page}` : publisher, link]),
+    );
+    // Two links with the same words would lead to different places.
+    expect(new Set(sources.map(([words]) => words)).size).toBe(sources.length);
+
+    for (const { term: other, difference } of term.lookalikes) {
+      if (!other) continue;
+      const row = page.locator("dl > div").filter({ hasText: difference });
+      await expect(row.getByRole("link", { name: TERMS.find(([id]) => id === other)![1].name })).toHaveAttribute(
+        "href",
+        termPage(other),
+      );
+    }
+
+    const top = async (locator: Locator) => (await locator.boundingBox())!.y;
+    const frame = page.locator("iframe");
+    await expect(frame).toHaveAttribute("title", term.example.shows);
+    expect(await top(frame)).toBeLessThan(await top(page.locator("h1")));
+    expect(await top(page.locator("h1"))).toBeLessThan(await top(page.locator(".meaning")));
+  });
+
+  // The only controls on the site without a mark, on purpose: the form that shows
+  // what goes wrong without a focus indicator.
+  const unmarked = id === "focus-indicator" ? ["Day", "Time", "Book"] : [];
+
+  test(`${id}: every control can be reached and seen with the keyboard`, async ({ page }) => {
+    await page.goto(termPage(id));
+    const [outside, inside] = await Promise.all(page.frames().map(controlNames));
+    // The example comes after the two links at the top of the page.
+    const expected = [...outside.slice(0, 2), ...inside, ...outside.slice(2)];
+    const stops = await tabThrough(page, expected.length);
+    expect(stops.map(({ name }) => name)).toEqual(expected);
+    expect(stops.filter(({ outlined }) => !outlined).map(({ name }) => name)).toEqual(unmarked);
+  });
+}
 
 test("the card on the home page opens the term", async ({ page }) => {
   await page.goto(HOME);
@@ -104,9 +142,9 @@ test("the card on the home page opens the term", async ({ page }) => {
 });
 
 // The phone test taps; the computer test clicks.
-test("the example works by mouse or touch", async ({ page, hasTouch }) => {
+test("Skeleton works by mouse or touch", async ({ page, hasTouch }) => {
   const press = (locator: Locator) => (hasTouch ? locator.tap() : locator.click());
-  await page.goto(TERM);
+  await openTerm(page, "skeleton");
   const example = parts(page);
   await expectShowing(page, "list");
   const photo = await example.people.first().locator("img").boundingBox();
@@ -127,8 +165,8 @@ test("the example works by mouse or touch", async ({ page, hasTouch }) => {
   await expectShowing(page, "list");
 });
 
-test("the example works by keyboard", async ({ page }) => {
-  await page.goto(TERM);
+test("Skeleton works by keyboard", async ({ page }) => {
+  await openTerm(page, "skeleton");
   const example = parts(page);
   for (let presses = 0; presses < 3; presses++) await page.keyboard.press("Tab");
   await expect(example.skeleton).toBeFocused();
@@ -150,9 +188,9 @@ test("the example works by keyboard", async ({ page }) => {
 });
 
 for (const reducedMotion of ["reduce", "no-preference"] as const) {
-  test(`the example works with reduced motion set to ${reducedMotion}`, async ({ page }) => {
+  test(`Skeleton works with reduced motion set to ${reducedMotion}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
-    await page.goto(TERM);
+    await openTerm(page, "skeleton");
     const example = parts(page);
     const moving = () => page.frames()[1].evaluate(() => document.getAnimations().length);
     for (const [choice, showing] of [
@@ -209,12 +247,10 @@ test("an example opened directly is cut off from the site too", async ({ page })
 });
 
 // Windows contrast themes replace every background and border color.
-test("the example can be read with forced colors", async ({ page }) => {
+test("Skeleton can be read with forced colors", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
-  await page.goto(TERM);
+  await openTerm(page, "skeleton");
   const example = parts(page);
-  const style = (locator: Locator, name: string) =>
-    locator.evaluate((element, property) => getComputedStyle(element).getPropertyValue(property), name);
   const card = await style(page.frameLocator("iframe").locator(".card"), "background-color");
 
   const labels = page.frameLocator("iframe").locator("label");
@@ -260,7 +296,7 @@ test("the report link opens a new issue with the term's name", async ({ page }) 
 });
 
 test("the preview asks not to be listed, and the holding page does not", async ({ page }) => {
-  for (const path of [HOME, TERM, EXAMPLE]) {
+  for (const path of [HOME, ...TERMS.flatMap(([id]) => [termPage(id), examplePage(id)])]) {
     const response = await page.goto(path);
     expect(response!.headers()["x-robots-tag"]).toBe("noindex");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
@@ -268,18 +304,7 @@ test("the preview asks not to be listed, and the holding page does not", async (
   expect((await page.goto("/"))!.headers()["x-robots-tag"]).toBeUndefined();
 });
 
-async function expectAccessible(page: Page, framed = false) {
-  const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-  // Without preload: false, the tool requests the frame's stylesheets itself in a
-  // way that the frame does not allow, and that counts as an error on the page.
-  const builder = new AxeBuilder({ page }).options({ preload: false }).withTags(tags);
-  const { violations, passes } = await builder.analyze();
-  expect(violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target)])).toEqual([]);
-  // A target with two parts is inside a frame, so this proves the frame was read.
-  if (framed) expect(passes.some(({ nodes }) => nodes.some(({ target }) => target.length > 1))).toBe(true);
-}
-
-test("the automatic accessibility test finds nothing", async ({ page }) => {
+test("the automatic accessibility test finds nothing on the home page or in Skeleton", async ({ page }) => {
   await page.goto(HOME);
   await expectAccessible(page);
   await page.goto(EXAMPLE);
@@ -289,51 +314,69 @@ test("the automatic accessibility test finds nothing", async ({ page }) => {
 
   // While it loads: the wait is cancelled, so that it cannot end during the test.
   const example = parts(page);
-  const stopWait = () =>
-    page.frames()[1].evaluate(() => {
-      for (let timer = window.setTimeout(() => {}); timer > 0; timer--) window.clearTimeout(timer);
-    });
   await example.loadAgain.click();
-  await stopWait();
+  await stopWaits(page);
   await expectAccessible(page, true);
   await expectShowing(page, "shapes");
   await example.spinner.press("Space");
-  await stopWait();
+  await stopWaits(page);
   await expectAccessible(page, true);
   await expectShowing(page, "spinner");
 });
 
-// Presses Tab through the page. Returns the name of each control it stops at,
-// and fails if one has no visible outline.
+// The names of the controls that Tab should stop at, in order. A group of radio
+// buttons is one stop: the arrow keys move between them.
+const controlNames = (frame: Frame) =>
+  frame.locator("a, button, input, select, textarea").evaluateAll((elements) =>
+    (elements as HTMLInputElement[])
+      .filter((element) => element.checkVisibility() && element.tabIndex >= 0)
+      .filter((element) => element.type !== "radio" || element.checked)
+      .map((element) => (element.ariaLabel ?? element.labels?.[0]?.textContent ?? element.textContent!).trim()),
+  );
+
+// Presses Tab through the page. Returns the name of each control it stops at and
+// whether it has a visible outline, and fails if one is off the screen.
 async function tabThrough(page: Page, count: number) {
-  const names: string[] = [];
+  const stops: { name: string; outlined: boolean }[] = [];
   for (let presses = 0; presses < count; presses++) {
     await page.keyboard.press("Tab");
     const inFrame = await page.evaluate(() => document.activeElement?.tagName === "IFRAME");
-    const { name, outlined, onScreen } = await page.frames()[inFrame ? 1 : 0].evaluate(() => {
-      const element = document.activeElement as HTMLElement;
-      const label = element.closest("label");
+    const frame = page.frames()[inFrame ? 1 : 0];
+    const stop = await frame.evaluate(() => {
+      const element = document.activeElement as HTMLInputElement;
+      const label = element.labels?.[0];
       const styles = [
         getComputedStyle(element),
         getComputedStyle(element, "::after"),
-        ...(label ? [getComputedStyle(label)] : []),
+        // A hidden radio button shows its outline on the label around it.
+        ...(label?.contains(element) ? [getComputedStyle(label)] : []),
       ];
-      const box = (label ?? element).getBoundingClientRect();
       return {
-        name: (label ?? element).textContent!.trim(),
+        name: (element.ariaLabel ?? label?.textContent ?? element.textContent!).trim(),
         outlined: styles.some((style) => style.outlineStyle === "solid" && parseFloat(style.outlineWidth) >= 2),
-        onScreen: box.top >= 0 && box.bottom <= window.innerHeight,
       };
     });
-    expect({ name, outlined, onScreen }).toEqual({ name, outlined: true, onScreen: true });
-    names.push(name);
+    // Checked again for a while, because the page scrolls just after the focus moves.
+    const onScreen = () =>
+      frame.evaluate(() => {
+        const { top, bottom } = document.activeElement!.getBoundingClientRect();
+        return top >= 0 && bottom <= window.innerHeight;
+      });
+    await expect.poll(onScreen, stop.name).toBe(true);
+    stops.push(stop);
   }
-  return names;
+  return stops;
 }
 
-test("every control can be reached and seen with the keyboard", async ({ page }) => {
+test("the home page and Skeleton have the controls they should, in order", async ({ page }) => {
+  const names = async (count: number) => {
+    const stops = await tabThrough(page, count);
+    expect(stops.filter(({ outlined }) => !outlined)).toEqual([]);
+    return stops.map(({ name }) => name);
+  };
   await page.goto(HOME);
-  expect(await tabThrough(page, 3)).toEqual(["Full Stack Vocab", "Browse", "Skeleton"]);
+  const cards = await page.locator("h3").allInnerTexts();
+  expect(await names(2 + TERMS.length)).toEqual(["Full Stack Vocab", "Browse", ...cards]);
 
   await page.goto(TERM);
   const publishers = term.sources.map(({ publisher }) => publisher);
@@ -343,13 +386,9 @@ test("every control can be reached and seen with the keyboard", async ({ page })
     "Skeleton",
     "Load again",
     "Copy prompt",
+    "Empty state",
     ...publishers,
     "Report a mistake",
   ];
-  expect(await tabThrough(page, expected.length)).toEqual(expected);
-  const controls = await Promise.all(
-    page.frames().map((frame) => frame.locator("a, button, input, select, textarea, [tabindex]").count()),
-  );
-  // The two choices share one stop: the arrow keys move between them.
-  expect(controls[0] + controls[1] - 1).toBe(expected.length);
+  expect(await names(expected.length)).toEqual(expected);
 });

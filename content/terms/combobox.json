@@ -1,0 +1,74 @@
+{
+  "name": "Combobox",
+  "domain": "web design",
+  "group": "Let people choose",
+  "position": 1,
+  "tags": ["form", "list"],
+  "phrases": [
+    "dropdown you can type in",
+    "country list is too long to scroll",
+    "pick from a list by typing the first letters",
+    "select with a search box inside"
+  ],
+  "meaning": "A text box joined to a list: type to shorten the list, then pick from it.",
+  "otherNames": {
+    "names": ["Combo box", "Autocomplete"],
+    "text": "“Combo box” (USWDS, Carbon). “Autocomplete” (Primer). Ant Design’s AutoComplete is looser: you can type anything, and the list only suggests. W3C and MDN also use “combobox” for a kind you cannot type in, so say that you want typing."
+  },
+  "lookalikes": [
+    {
+      "name": "Select or dropdown",
+      "difference": "You open it and choose. There is no typing box. It is fine for a short list."
+    },
+    {
+      "name": "Search box",
+      "difference": "Finds pages or records. A combobox fills in one field."
+    }
+  ],
+  "goodToKnow": "Some accept values that are not in the list, so say which you want. USWDS suggests considering a select for now, because its tests with assistive technology, such as screen readers, found problems.",
+  "samplePrompt": "Make the country field a combobox. Filter the list as I type, only accept countries from the list, and make it work with the keyboard.",
+  "example": {
+    "folder": "combobox",
+    "shows": "Two country fields side by side: a plain select and a combobox.",
+    "instructions": "Type “ger” in the combobox and the list shrinks to matches such as Germany and Algeria. Pick one with the mouse or the arrow keys. Then try to find the same country in the plain select."
+  },
+  "sources": [
+    {
+      "publisher": "W3C",
+      "link": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "read": "2026-12-31",
+      "quote": "A combobox is an input widget that has an associated popup."
+    },
+    {
+      "publisher": "MDN",
+      "link": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role",
+      "read": "2026-12-31",
+      "quote": "A combobox is a composite widget that combines a named input field with a popup providing possible values for that input field."
+    },
+    {
+      "publisher": "USWDS",
+      "link": "https://designsystem.digital.gov/components/combo-box/",
+      "read": "2026-12-31",
+      "quote": "A combo box helps users select an item from a large list of options."
+    },
+    {
+      "publisher": "Fluent 2",
+      "link": "https://fluent2.microsoft.design/components/web/react/core/combobox/usage/",
+      "read": "2026-12-31",
+      "quote": "A combobox lets people choose one or more options from a list or enter text in a connected input."
+    },
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/product/components/autocomplete/",
+      "read": "2026-12-31",
+      "quote": "Autocomplete allows users to quickly filter through a list of options and pick one or more values for a field."
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines",
+      "read": "2026-12-31",
+      "quote": "lets users type inside the input field to find an option that matches their inputted value"
+    }
+  ],
+  "aiSuggested": false
+}

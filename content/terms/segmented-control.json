@@ -1,0 +1,61 @@
+{
+  "name": "Segmented control",
+  "domain": "web design",
+  "group": "Let people choose",
+  "position": 2,
+  "tags": ["view", "switch"],
+  "phrases": [
+    "buttons stuck together where only one is on",
+    "switch between list view and grid view",
+    "day week month buttons on a calendar",
+    "pill with two or three choices"
+  ],
+  "meaning": "A joined row of choices where one is always on, and picking another takes effect at once.",
+  "otherNames": {
+    "names": ["Segmented", "Content switcher", "Segmented button group"],
+    "text": "“Segmented” (Ant Design), “Content switcher” (Carbon). USWDS’s “segmented button group” can do the same job, but it is also used for joined buttons in general."
+  },
+  "lookalikes": [
+    {
+      "name": "Tabs",
+      "difference": "Take you to different content. A segmented control shows the same or closely related content in another way."
+    },
+    {
+      "name": "Toggle switch",
+      "difference": "Turns one thing on or off."
+    }
+  ],
+  "samplePrompt": "Above the photos, add a segmented control with List, Grid and Map. Start on Grid and switch the view without reloading the page.",
+  "example": {
+    "folder": "segmented-control",
+    "shows": "A photo page with “List | Grid | Map” in one joined bar.",
+    "instructions": "Click a part. The highlight moves and the same photos change layout at once."
+  },
+  "sources": [
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/product/components/segmented-control/guidelines/",
+      "read": "2026-12-31",
+      "quote": "SegmentedControl is used to pick one choice from a linear set of closely related choices, and immediately apply that selection."
+    },
+    {
+      "publisher": "Fluent 2",
+      "link": "https://fluent2.microsoft.design/components/ios/core/segmentedcontrol/usage/",
+      "read": "2026-12-31",
+      "quote": "Segmented controls work well for changing states of elements or views within a single context"
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/components/segmented/",
+      "read": "2026-12-31",
+      "quote": "When switching the selected option, the content of the associated area changes."
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/components/content-switcher/guidelines",
+      "read": "2026-12-31",
+      "quote": "Only one content tab can be selected at a time and there should always be one selected."
+    }
+  ],
+  "aiSuggested": false
+}

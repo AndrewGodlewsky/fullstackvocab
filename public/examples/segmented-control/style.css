@@ -1,0 +1,155 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.top .switch {
+  margin: 0;
+}
+
+/* Every view has the same height, so only the layout changes. */
+
+.photos {
+  height: 296px;
+}
+
+img {
+  display: block;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.day {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* List */
+
+main:has([value="list"]:checked) li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  margin-bottom: 1.6px;
+  border-bottom: 1px solid var(--line);
+}
+
+main:has([value="list"]:checked) img {
+  width: 52px;
+  height: 39px;
+}
+
+main:has([value="list"]:checked) .day {
+  margin-left: auto;
+}
+
+/* Grid */
+
+main:has([value="grid"]:checked) .photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+main:has([value="grid"]:checked) li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+main:has([value="grid"]:checked) img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+main:has([value="grid"]:checked) .name {
+  font-size: 14px;
+}
+
+main:has([value="grid"]:checked) .day {
+  display: none;
+}
+
+/* Map */
+
+main:has([value="map"]:checked) .photos {
+  position: relative;
+  border-radius: 8px;
+  background: url("map.svg") center / 100% 100%;
+}
+
+main:has([value="map"]:checked) li {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+main:has([value="map"]:checked) img {
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(27 29 33 / 35%);
+}
+
+main:has([value="map"]:checked) :is(.name, .day) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jetty {
+  left: 42%;
+  top: 40%;
+}
+
+.campfire {
+  left: 24%;
+  top: 72%;
+}
+
+.fog {
+  left: 63%;
+  top: 52%;
+}
+
+.trail {
+  left: 14%;
+  top: 24%;
+}
+
+.lookout {
+  left: 86%;
+  top: 20%;
+}
+
+.cabin {
+  left: 80%;
+  top: 80%;
+}
+
+/* On a phone, the bar takes its own line and fills it. */
+@media (max-width: 480px) {
+  .switch {
+    width: 100%;
+  }
+
+  .switch label {
+    flex: 1;
+    justify-content: center;
+    padding: 0 8px;
+  }
+}

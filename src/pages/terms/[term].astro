@@ -26,6 +26,7 @@ const lookalikes = await Promise.all(
 <Page title={`${term.name} (${term.domain}) - Full Stack Vocab`} description={term.meaning}>
   <section class="example" aria-label="Live example">
     <iframe
+      class={term.example.folder}
       sandbox="allow-scripts"
       src={example}
       title={term.example.shows}></iframe>
@@ -82,13 +83,14 @@ const lookalikes = await Promise.all(
         <h2>Sources</h2>
         <ul class="sources">
           {
-            term.sources.map(({ publisher, link }) => (
+            term.sources.map(({ publisher, page, link }) => (
               <li>
-                <a href={link}>{publisher}</a>
+                <a href={link}>{page ? `${publisher}: ${page}` : publisher}</a>
               </li>
             ))
           }
         </ul>
+        {term.aiSuggested && <p class="ai">An AI suggested this word. The sources above back it up.</p>}
       </section>
       <p class="report"><a href={reportLink}>Report a mistake</a></p>
     </div>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Visual hierarchy example - Full Stack Vocab</title>
+  <meta name="description" content="A pricing page whose size, weight, color and space can be turned on one at a time.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="fill">
+    <div class="controls">
+      <fieldset class="switch">
+        <legend>Show the page</legend>
+        <label><input type="radio" name="view" value="before" autocomplete="off">Before</label>
+        <label><input type="radio" name="view" value="after" checked autocomplete="off">After</label>
+      </fieldset>
+      <fieldset class="parts">
+        <legend>Turn on one at a time</legend>
+        <label class="check"><input type="checkbox" id="size" checked autocomplete="off">Size</label>
+        <label class="check"><input type="checkbox" id="weight" checked autocomplete="off">Weight</label>
+        <label class="check"><input type="checkbox" id="color" checked autocomplete="off">Color</label>
+        <label class="check"><input type="checkbox" id="space" checked autocomplete="off">Space</label>
+      </fieldset>
+    </div>
+    <div class="card">
+      <h1>Team plan</h1>
+      <p class="detail">For up to 20 people</p>
+      <p class="price">$12</p>
+      <p class="detail">a month for each person</p>
+      <p class="action buy">Buy</p>
+      <p class="action">Watch a demo</p>
+      <ul>
+        <li>Unlimited projects</li>
+        <li>50 GB of storage</li>
+        <li>Help by email</li>
+      </ul>
+      <p class="small">Cancel any time. Tax is added when you pay.</p>
+    </div>
+  </main>
+</body>
+</html>

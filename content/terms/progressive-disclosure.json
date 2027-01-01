@@ -1,0 +1,62 @@
+{
+  "name": "Progressive disclosure",
+  "domain": "web design",
+  "group": "Show more without the clutter",
+  "position": 2,
+  "tags": ["form", "layout"],
+  "phrases": [
+    "too many options on one screen",
+    "hide the advanced settings until someone needs them",
+    "form looks scary because it is so long",
+    "only ask the next question if they say yes"
+  ],
+  "meaning": "Show only what people need now, and reveal the rest when it becomes useful or they ask for it.",
+  "otherNames": {
+    "names": [],
+    "text": "None found."
+  },
+  "lookalikes": [
+    {
+      "name": "Accordion",
+      "difference": "Headings that open and close. It is one way to do this, not the idea itself."
+    },
+    {
+      "name": "Progressive enhancement",
+      "difference": "A coding approach. The basics work for everyone and newer browsers get extras."
+    }
+  ],
+  "goodToKnow": "Do not hide what most people need. Primer says to use it sparingly.",
+  "samplePrompt": "Use progressive disclosure on the settings page. Show the five most used settings and put the rest behind an ‘Advanced’ link.",
+  "example": {
+    "folder": "progressive-disclosure",
+    "shows": "A before and after of one delivery form.",
+    "instructions": "Before: 14 fields at once. After: 4 fields, plus “Add delivery notes” and a “This is a gift” box. Tick the box and only then do the gift fields appear."
+  },
+  "sources": [
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/product/ui-patterns/progressive-disclosure/",
+      "read": "2026-12-31",
+      "quote": "Progressive disclosures are a design pattern that hides and shows information based on user interaction."
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms",
+      "read": "2026-12-31",
+      "quote": "Progressively disclose additional inputs only as they become relevant"
+    },
+    {
+      "publisher": "USWDS",
+      "link": "https://designsystem.digital.gov/patterns/complete-a-complex-form/progress-easily/",
+      "read": "2026-12-31",
+      "quote": "Progressively disclose information, guiding the user from simple to more difficult questions."
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/docs/spec/reaction/",
+      "read": "2026-12-31",
+      "quote": "it is often best to provide hints only when they are needed, instead of cluttering the interface by displaying all the hints at once"
+    }
+  ],
+  "aiSuggested": false
+}

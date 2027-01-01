@@ -1,0 +1,61 @@
+{
+  "name": "Step indicator",
+  "domain": "web design",
+  "group": "Guide people through a page",
+  "position": 1,
+  "tags": ["progress", "form"],
+  "phrases": [
+    "1, 2, 3 circles at the top of a checkout",
+    "show how far along I am in a long form",
+    "sign up split over several pages",
+    "cart, address, payment, done bar"
+  ],
+  "meaning": "A row of named stages showing what is done, where you are and what is left.",
+  "otherNames": {
+    "names": ["Progress indicator", "Steps"],
+    "text": "“Progress indicator” (Carbon), “Steps” (Ant Design). Careful: Ant Design uses “progress indicator” for loading signs."
+  },
+  "lookalikes": [
+    {
+      "name": "Progress bar",
+      "difference": "Fills up while the computer works. A step indicator moves when you finish something."
+    },
+    {
+      "name": "Breadcrumb",
+      "difference": "Shows where a page sits in the site, not how far you have got."
+    }
+  ],
+  "samplePrompt": "Split the sign-up form into four pages and add a step indicator at the top with the step names. Mark finished steps and highlight the current one.",
+  "example": {
+    "folder": "step-indicator",
+    "shows": "A checkout with “Cart, Address, Payment, Review” across the top.",
+    "instructions": "Press “Next” and “Back”. Finished parts get a check mark and the current one stands out. On a phone it shrinks to “2 of 4: Address”."
+  },
+  "sources": [
+    {
+      "publisher": "USWDS",
+      "link": "https://designsystem.digital.gov/components/step-indicator/",
+      "read": "2026-12-31",
+      "quote": "A step indicator updates users on their progress through a multi-step process."
+    },
+    {
+      "publisher": "MDN",
+      "link": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current",
+      "read": "2026-12-31",
+      "quote": "In a multi step based process with a step indicator such as a multi-page survey or a multi step checkout or registration process"
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator/guidelines",
+      "read": "2026-12-31",
+      "quote": "A progress indicator guides users through any linear, multistep task by showing the user their completed, current, and future steps."
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/components/steps/",
+      "read": "2026-12-31",
+      "quote": "A navigation bar that guides users through the steps of a task."
+    }
+  ],
+  "aiSuggested": false
+}

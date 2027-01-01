@@ -47,6 +47,12 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* When Tab scrolls to one, its outline fits on the screen too. */
+a,
+button {
+  scroll-margin: 16px;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--accent);
@@ -178,12 +184,84 @@ h1 {
   text-align: center;
 }
 
-/* Every example is designed to fit this height, so nothing moves as it loads. */
 .example iframe {
   display: block;
   width: 100%;
-  height: 376px;
   border: 0;
+}
+
+/* Each frame is as high as its example's tallest state, so nothing on the page
+   moves. An example without a rule of its own fits the first height. The tests
+   say when one no longer fits. */
+.example iframe {
+  height: 376px;
+}
+
+.example .toast {
+  height: 472px;
+}
+
+.example .combobox {
+  height: 500px;
+}
+
+.example .segmented-control {
+  height: 448px;
+}
+
+.example .popover,
+.example .step-indicator {
+  height: 312px;
+}
+
+.example .progressive-disclosure {
+  height: 760px;
+}
+
+.example .visual-hierarchy {
+  height: 656px;
+}
+
+.example .focus-indicator {
+  height: 504px;
+}
+
+@media (min-width: 361px) {
+  .example .focus-indicator {
+    height: 480px;
+  }
+}
+
+@media (min-width: 620px) {
+  .example .toast {
+    height: 416px;
+  }
+
+  .example .combobox {
+    height: 400px;
+  }
+
+  .example .segmented-control {
+    height: 416px;
+  }
+
+  .example .progressive-disclosure {
+    height: 560px;
+  }
+
+  .example .visual-hierarchy {
+    height: 592px;
+  }
+
+  .example .focus-indicator {
+    height: 384px;
+  }
+}
+
+@media (min-width: 800px) {
+  .example .visual-hierarchy {
+    height: 536px;
+  }
 }
 
 .example p {
@@ -218,6 +296,11 @@ h1 {
 
 .columns {
   margin-top: 40px;
+}
+
+.ai {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .columns > div {

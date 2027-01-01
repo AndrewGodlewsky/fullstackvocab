@@ -1,0 +1,78 @@
+{
+  "name": "Visual hierarchy",
+  "domain": "web design",
+  "group": "Guide people through a page",
+  "position": 2,
+  "tags": ["layout", "type"],
+  "phrases": [
+    "everything on the page looks equally important",
+    "page feels flat and messy",
+    "I do not know where to look first",
+    "make the main thing stand out"
+  ],
+  "meaning": "Using size, weight, color and space so people notice the most important thing first.",
+  "otherNames": {
+    "names": ["Hierarchy", "Organizational hierarchy"],
+    "text": "Often just “hierarchy” (Carbon). “Organizational hierarchy” (Ant Design)."
+  },
+  "lookalikes": [
+    {
+      "name": "Heading levels (h1, h2, h3)",
+      "difference": "The structure in the code. Hierarchy is what the eye sees. You need both."
+    },
+    {
+      "name": "Information architecture",
+      "difference": "How content is organized across a whole site, so that people can find it."
+    }
+  ],
+  "samplePrompt": "Improve the visual hierarchy of this page. The price comes first, then the Buy button, then the features. Use size, weight and space before adding any color.",
+  "example": {
+    "folder": "visual-hierarchy",
+    "shows": "A before and after of one pricing page.",
+    "instructions": "Before: every line has the same size, weight and spacing. After: the price is big, the main button is the only filled one and the small print is quiet. Turn size, weight, color and space on one at a time to see what each one does."
+  },
+  "sources": [
+    {
+      "publisher": "Fluent 2",
+      "page": "layout",
+      "link": "https://fluent2.microsoft.design/layout/",
+      "read": "2026-12-31",
+      "quote": "UI elements that have more spacing around them draw more focus and tend to be perceived as higher in importance"
+    },
+    {
+      "publisher": "Fluent 2",
+      "page": "color",
+      "link": "https://fluent2.microsoft.design/color/",
+      "read": "2026-12-31",
+      "quote": "Use lighter neutrals on surfaces to highlight areas of primary focus and create a sense of hierarchy."
+    },
+    {
+      "publisher": "Carbon",
+      "page": "spacing",
+      "link": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+      "read": "2026-12-31",
+      "quote": "The amount of space between items creates relationships and hierarchy."
+    },
+    {
+      "publisher": "Carbon",
+      "page": "typography",
+      "link": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+      "read": "2026-12-31",
+      "quote": "Font weight is an important typographic variable that can add emphasis and differentiate content hierarchy."
+    },
+    {
+      "publisher": "Carbon",
+      "page": "style strategies",
+      "link": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/style-strategies",
+      "read": "2026-12-31",
+      "quote": "People unconsciously use type size as a signal of hierarchy"
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/docs/spec/contrast/",
+      "read": "2026-12-31",
+      "quote": "to create an organizational hierarchy among different elements that aid user in finding the information quickly"
+    }
+  ],
+  "aiSuggested": true
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Popover",
+  "domain": "web design",
+  "group": "Show more without the clutter",
+  "position": 1,
+  "tags": ["overlay", "details"],
+  "phrases": [
+    "small box that opens next to a button",
+    "click a name and see a mini profile",
+    "little floating card with links in it",
+    "show filters without leaving the page"
+  ],
+  "meaning": "A small box that opens beside the thing you clicked, with extra details or a few controls. Some also open when you point at it.",
+  "otherNames": {
+    "names": [],
+    "text": "None found. Carbon’s toggletip is a close relative: a small popover for extra help that opens on click, not on hover. In HTML, popover is also an attribute. It can put any element on top of the page."
+  },
+  "lookalikes": [
+    {
+      "name": "Tooltip",
+      "difference": "A few words of plain text on hover or keyboard focus. Nothing in it can be clicked."
+    },
+    {
+      "name": "Modal dialog",
+      "difference": "Opens over the page and blocks it until you finish."
+    }
+  ],
+  "samplePrompt": "When I click a person’s name, open a popover next to it with their photo, role and a Follow button. Close it on Escape or a click outside.",
+  "example": {
+    "folder": "popover",
+    "shows": "A comment with the writer’s name.",
+    "instructions": "Click the name and a small card opens just below it, with a photo and a “Follow” button. Click elsewhere to close it. A help icon next to it shows a tooltip, so you can compare the two."
+  },
+  "sources": [
+    {
+      "publisher": "Fluent 2",
+      "link": "https://fluent2.microsoft.design/components/web/react/core/popover/usage/",
+      "read": "2026-12-31",
+      "quote": "A popover is a small surface that appears when someone interacts with a component to give nonessential, contextual information without blocking them."
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/components/popover/guidelines",
+      "read": "2026-12-31",
+      "quote": "A popover is a layer that appears above page content to provide additional information, context, or actions without leaving the current view."
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/components/popover/",
+      "read": "2026-12-31",
+      "quote": "The floating card pops up when clicking/mouse hovering over an element."
+    }
+  ],
+  "aiSuggested": false
+}

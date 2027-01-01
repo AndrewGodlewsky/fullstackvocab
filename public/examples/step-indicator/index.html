@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Step indicator example - Full Stack Vocab</title>
+  <meta name="description" content="A checkout in four steps, with a step indicator across the top.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="fill">
+    <div class="card">
+      <h1>Checkout</h1>
+      <p class="where" role="status">2 of 4: Address</p>
+      <ol>
+        <li><span class="mark"><span class="number">1</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><span class="name">Cart</span><span class="hidden"></span></li>
+        <li><span class="mark"><span class="number">2</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><span class="name">Address</span><span class="hidden"></span></li>
+        <li><span class="mark"><span class="number">3</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><span class="name">Payment</span><span class="hidden"></span></li>
+        <li><span class="mark"><span class="number">4</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><span class="name">Review</span><span class="hidden"></span></li>
+      </ol>
+      <div class="page" hidden>
+        <h2>What you are buying</h2>
+        <p>Two plant pots, $48.</p>
+      </div>
+      <div class="page">
+        <h2>Where should we send it?</h2>
+        <p>14 Mill Lane, Ashford.</p>
+      </div>
+      <div class="page" hidden>
+        <h2>How will you pay?</h2>
+        <p>By the card that ends in 4242.</p>
+      </div>
+      <div class="page" hidden>
+        <h2>Is everything right?</h2>
+        <p>$48, to 14 Mill Lane, by card.</p>
+      </div>
+      <div class="page" hidden>
+        <h2>Order placed</h2>
+        <p>Your parcel arrives on Thursday.</p>
+      </div>
+      <div class="buttons">
+        <button class="back quiet" type="button">Back</button>
+        <button class="next" type="button">Next</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

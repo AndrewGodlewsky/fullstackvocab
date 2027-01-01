@@ -1,0 +1,147 @@
+ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 28px;
+}
+
+li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--control-edge);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+/* The line back to the step before */
+li + li::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: calc(-50% + 18px);
+  width: calc(100% - 36px);
+  border-top: 2px solid var(--control-edge);
+}
+
+li svg {
+  display: none;
+}
+
+.done {
+  color: var(--ink);
+}
+
+.done .mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.done svg {
+  display: block;
+}
+
+.done .number {
+  display: none;
+}
+
+li[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+li[aria-current] .mark {
+  border: 4px solid var(--accent);
+}
+
+li:is(.done, [aria-current])::before {
+  border-color: var(--accent);
+}
+
+.page {
+  min-height: 56px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Wide enough for "Restart", so that the button beside it does not move. */
+.back {
+  min-width: 104px;
+}
+
+/* Small phones, where "Place order" would not fit on one line in a wide font. */
+@media (max-width: 306px) {
+  .buttons {
+    gap: 8px;
+  }
+
+  .buttons button {
+    padding: 0 8px;
+  }
+
+  .back {
+    min-width: 80px;
+  }
+}
+
+/* A phone has no room for four names, so only the current one is written out. */
+
+@media (min-width: 481px) {
+  .where {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .where {
+    margin-top: 16px;
+    font-weight: 700;
+  }
+
+  ol {
+    margin: 8px 0 20px;
+    justify-content: start;
+    grid-template-columns: repeat(4, 48px);
+  }
+
+  .mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  li + li::before {
+    top: 13px;
+    left: -10px;
+    width: 20px;
+  }
+
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

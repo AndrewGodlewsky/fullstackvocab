@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 180" font-family="system-ui, sans-serif" font-size="12">
+  <rect x="44.5" y="30.5" width="199" height="35" rx="9" fill="#fff" stroke="#7a7d85"/>
+  <rect x="112" y="33" width="64" height="30" rx="6" fill="#1b1d21"/>
+  <g text-anchor="middle">
+    <text x="79" y="52" fill="#555a63">List</text>
+    <text x="144" y="52" font-weight="600" fill="#fff">Grid</text>
+    <text x="209" y="52" fill="#555a63">Map</text>
+  </g>
+  <g fill="#d3d5dc">
+    <rect x="44" y="77" width="62" height="32" rx="6"/>
+    <rect x="113" y="77" width="62" height="32" rx="6"/>
+    <rect x="182" y="77" width="62" height="32" rx="6"/>
+    <rect x="44" y="116" width="62" height="32" rx="6"/>
+    <rect x="113" y="116" width="62" height="32" rx="6"/>
+    <rect x="182" y="116" width="62" height="32" rx="6"/>
+  </g>
+</svg>

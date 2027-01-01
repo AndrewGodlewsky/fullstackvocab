@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Popover example - Full Stack Vocab</title>
+  <meta name="description" content="A comment whose writer opens a popover, next to a help icon with a tooltip.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="fill">
+    <div class="card">
+      <h1>Comments</h1>
+      <div class="comment">
+        <img src="../shared/ana.svg" alt="" width="40" height="40">
+        <div>
+          <div class="by">
+            <button class="writer" type="button" popovertarget="profile">Ana Ruiz</button>
+            <span class="help">
+              <button type="button" aria-label="Who can see this?" aria-describedby="tip"><span>?</span></button>
+              <span id="tip" role="tooltip" popover="manual">Only your team sees this.</span>
+            </span>
+          </div>
+          <p>The new checkout is much faster. Can we keep the total in view on phones?</p>
+        </div>
+      </div>
+      <div id="profile" popover role="dialog" aria-labelledby="profile-name">
+        <div class="person">
+          <img src="../shared/ana.svg" alt="Photo of Ana" width="56" height="56">
+          <div>
+            <h2 id="profile-name">Ana Ruiz</h2>
+            <p>Product designer</p>
+          </div>
+        </div>
+        <button class="follow" type="button">Follow</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

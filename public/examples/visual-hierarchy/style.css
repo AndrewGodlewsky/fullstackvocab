@@ -1,0 +1,126 @@
+/* Before: every line has the same size, weight and spacing. */
+
+.card :is(h1, p, li) {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* The buttons are a picture of a page, so they do nothing when pressed. */
+.action {
+  width: fit-content;
+  padding: 5px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+}
+
+/* After: one rule for each part, so that each can be seen alone. */
+
+main:has(#size:checked) {
+  h1 {
+    font-size: 20px;
+  }
+
+  .price {
+    font-size: 56px;
+    line-height: 1;
+  }
+
+  .small {
+    font-size: 13px;
+  }
+}
+
+main:has(#weight:checked) {
+  h1,
+  .buy {
+    font-weight: 600;
+  }
+
+  .price {
+    font-weight: 800;
+  }
+}
+
+main:has(#color:checked) {
+  .detail,
+  .small {
+    color: var(--muted);
+  }
+
+  .action {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .buy {
+    background: var(--accent);
+    color: var(--surface);
+  }
+}
+
+main:has(#space:checked) {
+  h1,
+  .price,
+  li {
+    margin-bottom: 2px;
+  }
+
+  .detail {
+    margin-bottom: 20px;
+  }
+
+  ul {
+    margin: 20px 0;
+  }
+}
+
+/* The controls */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+}
+
+.controls .switch {
+  margin: 0;
+}
+
+.parts {
+  display: flex;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.parts legend {
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .controls {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 340px) {
+  .parts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A contrast theme drops the fill, which is what the color part is about. */
+@media (forced-colors: active) {
+  main:has(#color:checked) .buy {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

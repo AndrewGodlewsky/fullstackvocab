@@ -10,14 +10,19 @@ import { readTerms } from "../src/terms.mjs";
 
 const repository = path.join(import.meta.dirname, "..");
 const skeleton = readFileSync(path.join(repository, "content/terms/skeleton.json"), "utf8");
+const emptyState = readFileSync(path.join(repository, "content/terms/empty-state.json"), "utf8");
 
-// Reads a folder that holds only the Skeleton term, changed by `change`.
+// Reads a folder that holds the Skeleton term, changed by `change`, and Empty
+// state, because the two link to each other.
 function read(change, file = "skeleton.json") {
   const root = mkdtempSync(path.join(tmpdir(), "terms-"));
   try {
     mkdirSync(path.join(root, "content/terms"), { recursive: true });
-    mkdirSync(path.join(root, "public/examples/skeleton"), { recursive: true });
-    writeFileSync(path.join(root, "public/examples/skeleton/index.html"), "");
+    for (const folder of ["skeleton", "empty-state"]) {
+      mkdirSync(path.join(root, "public/examples", folder), { recursive: true });
+      writeFileSync(path.join(root, "public/examples", folder, "index.html"), "");
+    }
+    writeFileSync(path.join(root, "content/terms/empty-state.json"), emptyState);
     const term = JSON.parse(skeleton);
     const changed = change(term) ?? term;
     const content = typeof changed === "string" ? changed : JSON.stringify(changed);
@@ -78,6 +83,11 @@ test("refuses a publisher that is not on the list, such as another spelling of o
       "sources.2.publisher is not on the list of publishers in src/terms.mjs",
     );
   }
+});
+
+test("refuses a group that is not on the list, or a place in it that is not a whole number", () => {
+  refuses((term) => void (term.group = "Loading"), "group is not on the list of groups in src/terms.mjs");
+  for (const position of [0, 1.5]) assert.throws(() => read((term) => void (term.position = position)), /: position /);
 });
 
 test("refuses two sources with the same link", () => {

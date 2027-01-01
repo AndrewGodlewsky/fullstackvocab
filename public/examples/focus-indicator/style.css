@@ -1,0 +1,63 @@
+.forms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.forms .card {
+  display: grid;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+/* The mistake this example is about: never do this without a replacement. */
+.without :focus-visible {
+  outline: none;
+}
+
+/* In a contrast theme, Chrome marks a field with a new edge color as well. */
+@media (forced-colors: active) {
+  .without :focus-visible {
+    border-color: ButtonBorder;
+  }
+}
+
+/* :focus and not :focus-visible, so that a tap shows it on a phone as well. */
+.with :focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.keyboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 0 5px 5px;
+}
+
+@media (max-width: 480px) {
+  .forms {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .forms .card {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    padding: 11px;
+  }
+
+  .forms :is(h2, button) {
+    grid-column: 1 / 3;
+  }
+
+  .keyboard {
+    flex-direction: column;
+  }
+}
