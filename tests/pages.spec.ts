@@ -339,9 +339,20 @@ const controlNames = (frame: Frame) =>
 async function tabThrough(page: Page, count: number) {
   const stops: { name: string; outlined: boolean }[] = [];
   for (let presses = 0; presses < count; presses++) {
+    for (const frame of page.frames()) await frame.evaluate(() => void Object.assign(window, { before: document.activeElement }));
     await page.keyboard.press("Tab");
-    const inFrame = await page.evaluate(() => document.activeElement?.tagName === "IFRAME");
-    const frame = page.frames()[inFrame ? 1 : 0];
+    // The focus takes a moment to move, above all into or out of the example.
+    let frame = page.mainFrame();
+    const moved = async () => {
+      const inFrame = await page.evaluate(() => document.activeElement?.tagName === "IFRAME");
+      frame = page.frames()[inFrame ? 1 : 0];
+      return frame.evaluate(() => {
+        const now = document.activeElement;
+        const { before } = window as unknown as { before: Element | null };
+        return now !== null && now !== before && now !== document.body && now.tagName !== "IFRAME";
+      });
+    };
+    await expect.poll(moved, `Tab ${presses + 1} moves the focus`).toBe(true);
     const stop = await frame.evaluate(() => {
       const element = document.activeElement as HTMLInputElement;
       const label = element.labels?.[0];
