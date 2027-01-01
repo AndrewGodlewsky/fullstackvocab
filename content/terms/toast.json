@@ -1,0 +1,62 @@
+{
+  "name": "Toast",
+  "domain": "web design",
+  "group": "Tell people what is happening",
+  "position": 3,
+  "tags": ["feedback", "message"],
+  "phrases": [
+    "little ‘Saved’ box that pops up and goes away",
+    "small box in the corner that disappears by itself",
+    "tell people it worked without stopping them",
+    "quick ‘link copied’ popup"
+  ],
+  "meaning": "A short update that floats over the page, usually for a few seconds.",
+  "otherNames": {
+    "names": ["Toast notification", "Message", "Notification"],
+    "text": "“Toast notification” (Carbon). Ant Design has two: “Message” at the top center and “Notification” in a corner."
+  },
+  "lookalikes": [
+    {
+      "name": "Banner",
+      "difference": "Part of the page itself, so it covers nothing and scrolls with it. It stays until closed or fixed."
+    },
+    {
+      "name": "Modal dialog",
+      "difference": "Blocks the page until you answer. A toast lets you carry on."
+    }
+  ],
+  "goodToKnow": "Safest for small, good-news updates. Fluent 2, Carbon and Ant Design allow error toasts, but Fluent 2 rules out critical messages and GitHub’s Primer advises against toasts altogether. Some toasts stay until you close them.",
+  "samplePrompt": "After saving, show a toast that says ‘Settings saved’ for five seconds. If saving fails, show the error in the form instead.",
+  "example": {
+    "folder": "toast",
+    "shows": "A settings form.",
+    "instructions": "Press “Save” and a small “Settings saved” box slides into a corner, then leaves after a few seconds. Press “Save” three times to see the boxes stack. Switch to “Banner” to compare."
+  },
+  "sources": [
+    {
+      "publisher": "Fluent 2",
+      "link": "https://fluent2.microsoft.design/components/web/react/core/toast/usage/",
+      "read": "2026-12-31",
+      "quote": "A toast communicates the status of an action someone is trying to take or that something happened elsewhere in the app. Toasts are temporary surfaces."
+    },
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines",
+      "read": "2026-12-31",
+      "quote": "used to display short messages; they usually appear at the top of the screen and disappear after a few seconds"
+    },
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/accessibility/patterns/accessible-notifications-and-messages/",
+      "read": "2026-12-31",
+      "quote": "They commonly show up on the bottom left or right-hand side of the viewport and disappear after a preset amount of time."
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/components/message/",
+      "read": "2026-12-31",
+      "quote": "A message is displayed at top and center and will be dismissed automatically, as a non-interrupting light-weighted prompt."
+    }
+  ],
+  "aiSuggested": false
+}

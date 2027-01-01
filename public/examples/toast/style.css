@@ -1,0 +1,99 @@
+.card {
+  position: relative;
+  overflow: clip;
+}
+
+.field {
+  margin: 16px 0;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+/* A toast floats over the corner, so nothing else moves. */
+
+.toasts {
+  position: absolute;
+  right: 23px;
+  bottom: 23px;
+  display: grid;
+  gap: 8px;
+}
+
+.toasts .message {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 8px 20px rgb(27 29 33 / 25%);
+}
+
+.toasts svg {
+  color: var(--highlighter);
+}
+
+/* A banner is part of the page, so it pushes the form down. */
+
+.banners .message {
+  margin-bottom: 20px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.banners svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.banners button {
+  margin-left: auto;
+}
+
+@media (max-width: 280px) {
+  .toasts {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .banners .message {
+    gap: 8px;
+    padding-left: 8px;
+  }
+
+  .banners button {
+    padding: 0 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .toasts .message {
+    border: 2px solid CanvasText;
+  }
+
+  .toasts svg {
+    color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toasts .message {
+    animation: slide-in 0.25s ease-out;
+  }
+
+  .toasts .leaving {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    translate: 0 100px;
+  }
+}

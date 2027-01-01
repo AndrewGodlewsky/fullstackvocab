@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 180" font-family="system-ui, sans-serif" font-size="12">
+  <rect x="24.5" y="25.5" width="239" height="129" rx="10" fill="#fff" stroke="#deddd5"/>
+  <text x="40" y="62" font-size="29" font-weight="800" fill="#1b1d21">$12</text>
+  <text x="100" y="62" fill="#555a63">a month</text>
+  <rect x="40" y="79" width="208" height="30" rx="7" fill="#1d4ed8"/>
+  <text x="144" y="98" font-weight="600" text-anchor="middle" fill="#fff">Buy</text>
+  <rect x="40" y="122" width="140" height="6" rx="3" fill="#d3d5dc"/>
+  <rect x="40" y="136" width="110" height="6" rx="3" fill="#d3d5dc"/>
+</svg>

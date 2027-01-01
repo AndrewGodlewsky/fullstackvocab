@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 180" font-family="system-ui, sans-serif" font-size="12">
+  <path d="M38 73h70" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M108 73h140" stroke="#7a7d85" stroke-width="2"/>
+  <circle cx="38" cy="73" r="16" fill="#1d4ed8"/>
+  <path d="m34 73 3 3 6-6" fill="none" stroke="#fff" stroke-width="2"/>
+  <circle cx="108" cy="73" r="14.5" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="178" cy="73" r="15.5" fill="#fff" stroke="#7a7d85"/>
+  <circle cx="248" cy="73" r="15.5" fill="#fff" stroke="#7a7d85"/>
+  <g text-anchor="middle" fill="#555a63">
+    <text x="108" y="77">2</text>
+    <text x="178" y="77">3</text>
+    <text x="248" y="77">4</text>
+    <text x="38" y="111">Cart</text>
+    <text x="108" y="111" font-weight="700" fill="#1b1d21">Address</text>
+    <text x="178" y="111">Payment</text>
+    <text x="248" y="111">Review</text>
+  </g>
+</svg>

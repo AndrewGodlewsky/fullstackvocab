@@ -2,6 +2,7 @@
   "name": "Skeleton",
   "domain": "web design",
   "group": "Tell people what is happening",
+  "position": 1,
   "tags": ["loading", "feedback"],
   "phrases": [
     "grey boxes while the page loads",
@@ -20,7 +21,7 @@
       "difference": "A turning circle. It says “wait”, but not what is coming."
     },
     {
-      "name": "Empty state",
+      "term": "empty-state",
       "difference": "There is nothing to show. A skeleton means it is on its way."
     }
   ],

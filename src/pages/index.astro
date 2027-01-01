@@ -1,9 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import Page from "../layouts/Page.astro";
+import { GROUPS } from "../terms.mjs";
 
-const terms = (await getCollection("terms")).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const groups = [...new Set(terms.map((term) => term.data.group))];
+const terms = (await getCollection("terms")).sort((a, b) => a.data.position - b.data.position);
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
   <h1>You can picture it. Find out what it’s called.</h1>
   <p class="lead">See it working, learn the word, and use it in your next prompt.</p>
   {
-    groups.map((group) => (
+    GROUPS.map((group) => (
       <section class="group">
         <h2>{group}</h2>
         <ul class="cards">

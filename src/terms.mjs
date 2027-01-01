@@ -17,6 +17,14 @@ const MAX_QUOTE_WORDS = 25;
 // short quotes from those.
 const PUBLISHERS = ["Ant Design", "Carbon", "Fluent 2", "GOV.UK", "MDN", "Primer", "USWDS", "W3C"];
 
+// The home page shows the groups in this order.
+export const GROUPS = [
+  "Tell people what is happening",
+  "Let people choose",
+  "Show more without the clutter",
+  "Guide people through a page",
+];
+
 const text = z.string().trim().min(1, "is empty");
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be lowercase words joined by hyphens");
 
@@ -33,7 +41,9 @@ export const termSchema = z
   .strictObject({
     name: text,
     domain: text,
-    group: text,
+    group: text.refine((group) => GROUPS.includes(group), "is not on the list of groups in src/terms.mjs"),
+    // The place within the group on the home page.
+    position: z.int().positive(),
     tags: z.array(text).min(1, "is empty"),
     phrases: z.array(text).min(1, "is empty"),
     meaning: text,
@@ -56,6 +66,8 @@ export const termSchema = z
           (publisher) => PUBLISHERS.includes(publisher),
           "is not on the list of publishers in src/terms.mjs",
         ),
+        // Says which page, when a term has several from one publisher.
+        page: text.optional(),
         link: z.url({ protocol: /^https$/, error: "is not an https link" }),
         read: z.iso.date("is not a date such as 2026-12-31"),
         quote: text.refine(

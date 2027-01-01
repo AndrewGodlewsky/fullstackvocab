@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Focus indicator example - Full Stack Vocab</title>
+  <meta name="description" content="The same booking form twice: without a focus indicator and with one.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 class="hidden">Book a table, twice</h1>
+    <div class="forms">
+      <div class="card without">
+        <h2>Without (do not copy)</h2>
+        <div class="field">
+          <label for="without-day">Day</label>
+          <select id="without-day"><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+        </div>
+        <div class="field">
+          <label for="without-time">Time</label>
+          <select id="without-time"><option>18:00</option><option>19:00</option><option>20:00</option></select>
+        </div>
+        <button type="button">Book</button>
+      </div>
+      <div class="card with">
+        <h2>With</h2>
+        <div class="field">
+          <label for="with-day">Day</label>
+          <select id="with-day"><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+        </div>
+        <div class="field">
+          <label for="with-time">Time</label>
+          <select id="with-time"><option>18:00</option><option>19:00</option><option>20:00</option></select>
+        </div>
+        <button type="button">Book</button>
+      </div>
+    </div>
+    <div class="keyboard">
+      <p>Keyboard is on: <b>nothing yet</b></p>
+      <button class="quiet" type="button">Press Tab for me</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 180" font-family="system-ui, sans-serif" font-size="12">
+  <text x="32" y="48" font-weight="600" fill="#1d4ed8">Ana Ruiz</text>
+  <rect x="32" y="58" width="60" height="6" rx="3" fill="#d3d5dc"/>
+  <rect x="32" y="72" width="44" height="6" rx="3" fill="#d3d5dc"/>
+  <rect x="106" y="36" width="152" height="117" rx="11" fill="#1b1d21" opacity=".08"/>
+  <rect x="107.5" y="32.5" width="149" height="115" rx="10" fill="#fff" stroke="#deddd5"/>
+  <circle cx="136" cy="61" r="15" fill="#d3d5dc"/>
+  <text x="161" y="58" font-weight="600" fill="#1b1d21">Ana Ruiz</text>
+  <text x="161" y="74" fill="#555a63">Designer</text>
+  <rect x="121" y="98" width="122" height="34" rx="7" fill="#1d4ed8"/>
+  <text x="182" y="119" font-weight="600" text-anchor="middle" fill="#fff">Follow</text>
+</svg>

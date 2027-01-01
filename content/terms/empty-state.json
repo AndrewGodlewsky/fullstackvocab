@@ -1,0 +1,61 @@
+{
+  "name": "Empty state",
+  "domain": "web design",
+  "group": "Tell people what is happening",
+  "position": 2,
+  "tags": ["no data", "first use"],
+  "phrases": [
+    "what to show when there is no data yet",
+    "new users just see a blank page",
+    "nothing here yet screen",
+    "search found nothing, now what"
+  ],
+  "meaning": "What a list or page shows when it has nothing in it, ideally with the reason and a next step.",
+  "otherNames": {
+    "names": ["Blankslate", "Empty"],
+    "text": "“Blankslate” is Primer’s component for it. “Empty” is Ant Design’s."
+  },
+  "lookalikes": [
+    {
+      "term": "skeleton",
+      "difference": "The content exists and is still loading."
+    },
+    {
+      "name": "Error page",
+      "difference": "The page you asked for could not be found or opened. An empty state sits where the content would be. It can fill a whole page, or explain that the content failed to load."
+    }
+  ],
+  "samplePrompt": "Design an empty state for the projects page. Say in one sentence what projects are for, and add one button to create the first one.",
+  "example": {
+    "folder": "empty-state",
+    "shows": "A small to-do app with no tasks.",
+    "instructions": "Switch between “Before”, a bare white area, and “After”, a short line saying why it is bare and an “Add your first task” button. Add a task and the list takes its place. Delete it and the help comes back."
+  },
+  "sources": [
+    {
+      "publisher": "Carbon",
+      "link": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
+      "read": "2026-12-31",
+      "quote": "Empty states occur when there is no data to display, often during first-time use or when content has been deleted or is unavailable."
+    },
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/product/ui-patterns/empty-states/",
+      "read": "2026-12-31",
+      "quote": "Empty states are used to fill spaces when no content has been added yet, or is temporarily empty due to the nature of the feature."
+    },
+    {
+      "publisher": "Ant Design",
+      "link": "https://ant.design/docs/spec/research-empty/",
+      "read": "2026-12-31",
+      "quote": "The empty state should provide a prompt to help users understand the reason for the empty state"
+    },
+    {
+      "publisher": "Fluent 2",
+      "link": "https://fluent2.microsoft.design/onboarding/",
+      "read": "2026-12-31",
+      "quote": "Empty states are an excellent surface for short, explanatory messages."
+    }
+  ],
+  "aiSuggested": false
+}

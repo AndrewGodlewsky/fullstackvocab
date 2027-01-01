@@ -1,0 +1,61 @@
+{
+  "name": "Focus indicator",
+  "domain": "web design",
+  "group": "Guide people through a page",
+  "position": 3,
+  "tags": ["keyboard", "accessibility"],
+  "phrases": [
+    "outline around a button when I press Tab",
+    "blue border that shows up on links",
+    "can’t tell where I am when using the keyboard",
+    "is it OK to remove the outline in CSS"
+  ],
+  "meaning": "The visible mark on the button, link or field that the keyboard will act on.",
+  "otherNames": {
+    "names": ["Focus ring", "Focus state"],
+    "text": "“Focus ring” (MDN uses both). “Focus state” (GOV.UK, Carbon) means the whole look of the item, including its outline."
+  },
+  "lookalikes": [
+    {
+      "name": "Hover effect",
+      "difference": "Follows the mouse, not the keyboard."
+    },
+    {
+      "name": "Selected state",
+      "difference": "Shows which option is chosen. The keyboard can be on a different one."
+    }
+  ],
+  "samplePrompt": "Give every link, button and field a clear focus indicator for keyboard users: a 2px outline that stands out from the background. Never remove an outline without replacing it.",
+  "example": {
+    "folder": "focus-indicator",
+    "shows": "The same small form twice.",
+    "instructions": "Put the mouse aside and press Tab. In the first form nothing shows where you are. In the second, a clear outline moves from field to field."
+  },
+  "sources": [
+    {
+      "publisher": "W3C",
+      "link": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "read": "2026-12-31",
+      "quote": "Without a focus indicator, sighted keyboard users cannot operate the page."
+    },
+    {
+      "publisher": "MDN",
+      "link": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+      "read": "2026-12-31",
+      "quote": "Make sure the visual focus indicator can be seen by people with low vision."
+    },
+    {
+      "publisher": "Primer",
+      "link": "https://primer.style/accessibility/design-guidance/focus-management/",
+      "read": "2026-12-31",
+      "quote": "A focus indicator is usually seen visually as a blue outline around an interactive element when that element has focus."
+    },
+    {
+      "publisher": "GOV.UK",
+      "link": "https://design-system.service.gov.uk/get-started/focus-states/",
+      "read": "2026-12-31",
+      "quote": "Focus states let users know which element they’re currently on and is ready to be interacted with."
+    }
+  ],
+  "aiSuggested": true
+}

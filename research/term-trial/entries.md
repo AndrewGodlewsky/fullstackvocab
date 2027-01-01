@@ -154,7 +154,7 @@ The proof behind each one is in [evidence.md](evidence.md).
   floating card with links in it", "show filters without leaving the page"
 - **The term:** **Popover**
 - **Live example:** A comment with the writer's name. Click the name and a small
-  card opens beside it, with a photo and a "Follow" button. Click elsewhere to
+  card opens just below it, with a photo and a "Follow" button. Click elsewhere to
   close it. A help icon next to it shows a tooltip, so you can compare the two.
 - **What it means:** A small box that opens beside the thing you clicked, with
   extra details or a few controls. Some also open when you point at it.

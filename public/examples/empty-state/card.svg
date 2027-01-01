@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 180" font-family="system-ui, sans-serif" font-size="12">
+  <rect x="24.5" y="25.5" width="239" height="129" rx="10" fill="#fff" stroke="#deddd5"/>
+  <g text-anchor="middle">
+    <text x="144" y="64" font-weight="600" fill="#1b1d21">No tasks yet</text>
+    <text x="144" y="87" fill="#555a63">Add one to get started.</text>
+    <rect x="76" y="98" width="136" height="30" rx="7" fill="#1d4ed8"/>
+    <text x="144" y="117" font-weight="600" fill="#fff">Add your first task</text>
+  </g>
+</svg>

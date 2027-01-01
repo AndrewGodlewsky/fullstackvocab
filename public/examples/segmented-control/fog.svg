@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+  <path d="M0 0h120v90H0z" fill="#d5dee4"/>
+  <path d="m0 50 26-24 22 18 24-28 48 34v10H0z" fill="#a9bac5"/>
+  <path d="M0 52h120v12H0z" fill="#e6ecef"/>
+  <path d="M0 62h120v28H0z" fill="#8fa8b6"/>
+  <path d="M44 72h34l-6 8H50z" fill="#8c3f2f"/>
+  <path d="M10 70h22M88 78h24" stroke="#c4d2da" stroke-width="2"/>
+</svg>

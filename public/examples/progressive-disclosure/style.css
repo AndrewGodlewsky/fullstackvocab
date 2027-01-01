@@ -1,0 +1,57 @@
+.form {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 12px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 12px;
+  width: 100%;
+}
+
+.field label {
+  margin-bottom: 2px;
+}
+
+.field input {
+  height: 40px;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+}
+
+.more[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+
+@media (hover: hover) {
+  .more:hover {
+    background: none;
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 15px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .more {
+    border: 0;
+  }
+}
