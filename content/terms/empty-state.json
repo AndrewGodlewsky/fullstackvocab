@@ -11,6 +11,7 @@
     "search found nothing, now what"
   ],
   "meaning": "What a list or page shows when it has nothing in it, ideally with the reason and a next step.",
+  "question": "What is it called when a list with nothing in it shows a message like this?",
   "otherNames": {
     "names": ["Blankslate", "Empty"],
     "text": "“Blankslate” is Primer’s component for it. “Empty” is Ant Design’s."

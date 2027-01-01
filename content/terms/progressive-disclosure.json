@@ -11,6 +11,7 @@
     "only ask the next question if they say yes"
   ],
   "meaning": "Show only what people need now, and reveal the rest when it becomes useful or they ask for it.",
+  "question": "What is it called when a form keeps extra fields out of sight until you ask for them?",
   "otherNames": {
     "names": [],
     "text": "None found."

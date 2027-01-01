@@ -11,6 +11,7 @@
     "is it OK to remove the outline in CSS"
   ],
   "meaning": "The visible mark on the button, link or field that the keyboard will act on.",
+  "question": "The Tab key moved to this button. What is the blue outline called?",
   "otherNames": {
     "names": ["Focus ring", "Focus state"],
     "text": "“Focus ring” (MDN uses both). “Focus state” (GOV.UK, Carbon) means the whole look of the item, including its outline."

@@ -11,6 +11,7 @@
     "make the main thing stand out"
   ],
   "meaning": "Using size, weight, color and space so people notice the most important thing first.",
+  "question": "What is it called when size, weight and color make you see the price first?",
   "otherNames": {
     "names": ["Hierarchy", "Organizational hierarchy"],
     "text": "Often just “hierarchy” (Carbon). “Organizational hierarchy” (Ant Design)."

@@ -8,6 +8,7 @@ export { expect };
 
 export const HOME = "/preview/";
 export const SEARCH = `${HOME}search/`;
+export const PRACTICE = `${HOME}practice/`;
 export const searchPage = (description: string) => `${SEARCH}#${new URLSearchParams({ q: description })}`;
 export const termPage = (id: string) => `${HOME}terms/${id}/`;
 export const examplePage = (id: string) => `${HOME}examples/${id}/`;
