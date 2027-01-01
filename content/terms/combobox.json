@@ -11,6 +11,7 @@
     "select with a search box inside"
   ],
   "meaning": "A text box joined to a list: type to shorten the list, then pick from it.",
+  "question": "What is a text box that shortens its list as you type called?",
   "otherNames": {
     "names": ["Combo box", "Autocomplete"],
     "text": "“Combo box” (USWDS, Carbon). “Autocomplete” (Primer). Ant Design’s AutoComplete is looser: you can type anything, and the list only suggests. W3C and MDN also use “combobox” for a kind you cannot type in, so say that you want typing."

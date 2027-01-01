@@ -123,6 +123,20 @@ test("refuses a search phrase that contains the term or another name for it", ()
   refuses((term) => void term.phrases.push("grey shimmer effect"), 'phrases.4 contains the name "Shimmer"');
 });
 
+test("refuses a question that contains the term, a word of it or another name for it", () => {
+  const ask = (question) => (term) => void (term.question = question);
+  const problem = (word) => `question contains "${word}", which gives the answer away`;
+  refuses(ask("What is a SKELETON?"), problem("skeleton"));
+  refuses(ask("What are these skeletons?"), problem("skeleton"));
+  refuses(ask("What is a shimmer?"), problem("shimmer"));
+  refuses(ask("What is a skeleton-screen?"), problem("skeleton screen"));
+  const otherNames = { names: [], text: "None found." };
+  const named = (question) => (term) => void Object.assign(term, { name: "Empty state", otherNames, question });
+  refuses(named("What is this state?"), problem("state"));
+  refuses(named("What does an empty list show?"), problem("empty"));
+  assert.ok(read(named("What is this statement about emptying?")));
+});
+
 test("refuses other names that differ between the list and the text", () => {
   refuses(
     (term) => void term.otherNames.names.pop(),
@@ -176,11 +190,21 @@ test("a real build stops on a broken term file and says why", () => {
     }
     const term = JSON.parse(skeleton);
     term.sources.splice(2);
+    term.question = "What is a skeleton?";
     writeFileSync(path.join(copy, "content/terms/skeleton.json"), JSON.stringify(term));
+    const { question, ...unasked } = JSON.parse(emptyState);
+    assert.ok(question);
+    writeFileSync(path.join(copy, "content/terms/empty-state.json"), JSON.stringify(unasked));
 
     const build = spawnSync(process.execPath, ["scripts/build.mjs"], { cwd: copy, encoding: "utf8" });
     assert.notEqual(build.status, 0);
-    assert.match(build.stdout + build.stderr, /content\/terms\/skeleton\.json: sources has 2 different publishers/);
+    for (const problem of [
+      "skeleton.json: sources has 2 different publishers",
+      'skeleton.json: question contains "skeleton"',
+      "empty-state.json: question is missing",
+    ]) {
+      assert.ok((build.stdout + build.stderr).includes(`content/terms/${problem}`), problem);
+    }
     assert.ok(!existsSync(path.join(copy, "dist/preview")));
   } finally {
     rmSync(copy, { recursive: true });

@@ -47,6 +47,8 @@ export const termSchema = z
     tags: z.array(text).min(1, "is empty"),
     phrases: z.array(text).min(1, "is empty"),
     meaning: text,
+    // What practice asks about the picture on the term's card.
+    question: text,
     // The page shows the text. The search phrases are checked against the names,
     // so the two must hold the same ones.
     otherNames: z.strictObject({ names: z.array(text), text }),
@@ -108,6 +110,11 @@ export const termSchema = z
         if (words(phrase).includes(words(name))) report(["phrases", index], `contains the name "${name}"`);
       }
     });
+
+    for (const name of new Set([...known, ...words(term.name).split(" ")])) {
+      const isAsked = [name, `${name}s`].some((word) => ` ${words(term.question)} `.includes(` ${word} `));
+      if (isAsked) report(["question"], `contains "${name}", which gives the answer away`);
+    }
   });
 
 // Returns every term under its file name, such as { skeleton: { name: ... } }, or

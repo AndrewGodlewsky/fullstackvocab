@@ -11,6 +11,7 @@
     "pill with two or three choices"
   ],
   "meaning": "A joined row of choices where one is always on, and picking another takes effect at once.",
+  "question": "What is the joined row of List, Grid and Map called?",
   "otherNames": {
     "names": ["Segmented", "Content switcher", "Segmented button group"],
     "text": "“Segmented” (Ant Design), “Content switcher” (Carbon). USWDS’s “segmented button group” can do the same job, but it is also used for joined buttons in general."

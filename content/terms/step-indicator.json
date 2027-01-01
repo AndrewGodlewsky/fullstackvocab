@@ -11,6 +11,7 @@
     "cart, address, payment, done bar"
   ],
   "meaning": "A row of named stages showing what is done, where you are and what is left.",
+  "question": "What is the row of numbered circles called?",
   "otherNames": {
     "names": ["Progress indicator", "Steps"],
     "text": "“Progress indicator” (Carbon), “Steps” (Ant Design). Careful: Ant Design uses “progress indicator” for loading signs."

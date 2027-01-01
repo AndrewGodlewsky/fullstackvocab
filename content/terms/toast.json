@@ -11,6 +11,7 @@
     "quick ‘link copied’ popup"
   ],
   "meaning": "A short update that floats over the page, usually for a few seconds.",
+  "question": "What is the dark “Saved” box in the corner called?",
   "otherNames": {
     "names": ["Toast notification", "Message", "Notification"],
     "text": "“Toast notification” (Carbon). Ant Design has two: “Message” at the top center and “Notification” in a corner."

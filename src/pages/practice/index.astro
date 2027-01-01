@@ -1,0 +1,295 @@
+---
+import { getCollection } from "astro:content";
+import Page from "../../layouts/Page.astro";
+
+const base = import.meta.env.BASE_URL;
+const entries = await getCollection("terms");
+// What practice needs to know, sent with the page because it runs in the browser.
+const terms = Object.fromEntries(
+  entries.map(({ id, data: { name, group, meaning, question, lookalikes } }) => {
+    const alike = lookalikes.filter(({ term }) => term).map(({ term }) => ({ term }));
+    return [id, { name, group, meaning, question, lookalikes: alike, link: `${base}terms/${id}/` }];
+  }),
+);
+---
+
+<Page
+  title="Practice - Full Stack Vocab"
+  description="See an example, pick its name, and meet the words you missed again on later days until you remember them."
+>
+  <h1 class="hidden">Practice</h1>
+  <div class="practice">
+    <div role="status">
+      <p id="blocked" hidden>Your browser does not let this page save anything, so your progress will not be kept.</p>
+    </div>
+    <noscript>
+      <p class="no-script">Practice needs JavaScript. <a href={base}>Browse every word</a> instead.</p>
+    </noscript>
+
+    <section id="question" aria-label="Question" hidden>
+      <p id="count"></p>
+      <progress aria-hidden="true"></progress>
+      {
+        /* Every picture is always loaded, in the same order, so that the requests do
+           not tell which words are due. */
+      }
+      <div class="picture">
+        {
+          entries.map(({ data }) => (
+            <img
+              src={`${base}examples/${data.example.folder}/card.svg`}
+              alt="Example for this question"
+              width="288"
+              height="180"
+              hidden
+            />
+          ))
+        }
+      </div>
+      <h2 tabindex="-1"></h2>
+      <ul class="choices"></ul>
+      <div id="answer" hidden>
+        <h3 tabindex="-1"><span class="hidden"></span> It’s called <mark></mark></h3>
+        <p id="meaning"></p>
+        <p id="chosen"><b></b>: <span></span></p>
+        <p id="returns"></p>
+        <button id="next" class="main-button" type="button"></button>
+      </div>
+    </section>
+
+    <section id="end" aria-label="Result" hidden>
+      <h2 tabindex="-1"></h2>
+      <div id="missed">
+        <h3>Words you missed</h3>
+        <ul></ul>
+      </div>
+      <p id="due"></p>
+      <button id="again" class="main-button" type="button"></button>
+    </section>
+
+    <p class="saved">
+      Your progress is saved only in this browser. Some browsers, such as Safari, may delete it if you don’t come back
+      for a week.
+    </p>
+  </div>
+
+  <template id="choice"><li><button type="button"><span></span></button></li></template>
+  <template id="missed-word"><li><a></a></li></template>
+  <template id="right">
+    <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M1.5 7.5 5 11l7-8"></path></svg>
+    <small>Correct answer</small>
+  </template>
+  <template id="wrong">
+    <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"></path></svg>
+    <small>Your answer</small>
+  </template>
+  <template id="terms">{JSON.stringify(terms)}</template>
+
+  <script>
+    import { addToSaved, answer, daysUntil, pickChoices, pickExtraRound, pickRound, readProgress } from "../../practice.mjs";
+
+    type Term = Parameters<typeof pickChoices>[0][string] & { meaning: string; question: string; link: string };
+
+    const find = <Found extends Element = HTMLElement>(selector: string, within: ParentNode = document) =>
+      within.querySelector<Found>(selector)!;
+    const inside = (id: string) => find<HTMLTemplateElement>(id).content;
+    const copy = (id: string) => inside(id).cloneNode(true) as DocumentFragment;
+
+    const SAVED_AS = "practice";
+    const terms: Record<string, Term> = JSON.parse(inside("#terms").textContent!);
+    const ids = Object.keys(terms);
+    const pictures = document.querySelectorAll<HTMLImageElement>(".picture img");
+    const question = find("#question");
+    const end = find("#end");
+
+    let progress: ReturnType<typeof readProgress> = {};
+    // Answers that could not be saved. They count while the page is open.
+    let unsaved: typeof progress = {};
+    let canSave = true;
+    let round: string[] = [];
+    let place = 0;
+    let missed: string[] = [];
+
+    // Read again before each use, because another tab may have saved something.
+    function load() {
+      try {
+        progress = readProgress(localStorage.getItem(SAVED_AS), ids, new Date());
+      } catch {
+        // Not even reading is allowed, so what was read before still counts. The page
+        // says so after trySaving.
+      }
+      progress = { ...progress, ...unsaved };
+    }
+
+    function trySaving(save: () => void) {
+      try {
+        save();
+        canSave = true;
+      } catch {
+        canSave = false;
+      }
+      find("#blocked").hidden = canSave;
+    }
+
+    // Changes only what was answered here.
+    const save = () =>
+      trySaving(() => {
+        localStorage.setItem(SAVED_AS, addToSaved(localStorage.getItem(SAVED_AS), unsaved));
+        unsaved = {};
+      });
+
+    // Under another name, so that opening the page changes no progress.
+    const checkSaving = () =>
+      trySaving(() => {
+        localStorage.setItem(`${SAVED_AS}-check`, "");
+        localStorage.removeItem(`${SAVED_AS}-check`);
+      });
+
+    // The page moves after an answer and after a button, so the second click of a
+    // double click would press something that nobody has read yet. For this long after
+    // such a change, a click does nothing. Keys always work, because the focus moves to
+    // a heading, where a second press does nothing.
+    const QUIET = 600;
+    let quietUntil = 0;
+    const startQuiet = () => void (quietUntil = performance.now() + QUIET);
+    document.addEventListener("keydown", () => void (quietUntil = 0), true);
+    // Without its mousedown, a double click does not select text or move the focus.
+    for (const type of ["mousedown", "click"]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          if (event.timeStamp >= quietUntil) return;
+          event.preventDefault();
+          event.stopPropagation();
+        },
+        true,
+      );
+    }
+
+    // "today", "tomorrow" or "in 3 days".
+    const inDays = (days: number) => new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(days, "day");
+
+    function ask() {
+      const id = round[place];
+      find("#count").textContent = `${place + 1} of ${round.length}`;
+      Object.assign(find<HTMLProgressElement>("progress"), { max: round.length, value: place + 1 });
+      pictures.forEach((picture, index) => (picture.hidden = ids[index] !== id));
+      find("h2", question).textContent = terms[id].question;
+
+      const buttons: Record<string, HTMLButtonElement> = {};
+      const choices = pickChoices(terms, id).map((choice) => {
+        const item = copy("#choice");
+        buttons[choice] = find<HTMLButtonElement>("button", item);
+        find("span", item).textContent = terms[choice].name;
+        buttons[choice].addEventListener("click", () => check(id, choice, buttons));
+        return item;
+      });
+      find(".choices").replaceChildren(...choices);
+      find("#answer").hidden = true;
+      question.hidden = false;
+      end.hidden = true;
+      startQuiet();
+    }
+
+    function check(id: string, choice: string, buttons: Record<string, HTMLButtonElement>) {
+      const isRight = choice === id;
+      load();
+      progress[id] = unsaved[id] = answer(progress[id], isRight, new Date());
+      save();
+      if (!isRight) missed.push(id);
+
+      for (const button of Object.values(buttons)) button.disabled = true;
+      for (const [name, kind] of Object.entries({ [choice]: "wrong", [id]: "right" })) {
+        const [icon, label] = copy(`#${kind}`).children;
+        buttons[name].classList.add(kind);
+        buttons[name].prepend(icon);
+        buttons[name].append(" ", label);
+      }
+
+      const panel = find("#answer");
+      find("h3 span", panel).textContent = isRight ? "Right." : "Wrong.";
+      find("mark", panel).textContent = terms[id].name;
+      find("#meaning").textContent = terms[id].meaning;
+      find("#chosen").hidden = isRight;
+      find("#chosen b").textContent = terms[choice].name;
+      find("#chosen span").textContent = terms[choice].meaning;
+      const days = daysUntil(progress[id], new Date());
+      find("#returns").hidden = !canSave;
+      find("#returns").textContent =
+        days === undefined
+          ? "You know this one, so it won’t come back by itself."
+          : `You’ll see this one again ${inDays(days)}.`;
+      find("#next").textContent = place + 1 < round.length ? "Next question" : "Finish";
+      panel.hidden = false;
+      // Screen readers read the heading aloud, which says if the answer was right.
+      find("h3", panel).focus({ preventScroll: true });
+      panel.scrollIntoView({ block: "nearest" });
+      startQuiet();
+    }
+
+    function showEnd() {
+      const now = new Date();
+      const isDone = pickRound(progress, ids, now).length === 0;
+      find("h2", end).textContent =
+        round.length > 0 ? `You got ${round.length - missed.length} of ${round.length} right` : "You’re done for now";
+      find("#missed").hidden = missed.length === 0;
+      const words = missed.map((id) => {
+        const item = copy("#missed-word");
+        Object.assign(find<HTMLAnchorElement>("a", item), { textContent: terms[id].name, href: terms[id].link });
+        return item;
+      });
+      find("#missed ul").replaceChildren(...words);
+
+      const days = Math.min(...ids.map((id) => daysUntil(progress[id], now) ?? Infinity));
+      const due = days < Infinity ? `The next word is due ${inDays(days)}.` : "No word is waiting to come back.";
+      const seen = isDone ? "Nothing is due, and you’ve seen every word. " : "";
+      find("#due").textContent = seen + (canSave ? due : "");
+      find("#again").textContent = isDone ? "Practice anyway" : "Next round";
+      question.hidden = true;
+      end.hidden = false;
+      startQuiet();
+    }
+
+    function start() {
+      load();
+      checkSaving();
+      round = pickRound(progress, ids, new Date());
+      if (round.length > 0) ask();
+      else showEnd();
+    }
+
+    function focusHeading(section: HTMLElement) {
+      find("h2", section).focus({ preventScroll: true });
+      scrollTo(0, 0);
+    }
+
+    find("#next").addEventListener("click", () => {
+      place++;
+      if (place < round.length) ask();
+      else showEnd();
+      focusHeading(place < round.length ? question : end);
+    });
+
+    find("#again").addEventListener("click", () => {
+      load();
+      round = pickRound(progress, ids, new Date());
+      if (round.length === 0) round = pickExtraRound(ids);
+      place = 0;
+      missed = [];
+      ask();
+      focusHeading(question);
+    });
+
+    // A tab can stay open for days, and then a word may be due. Another tab may also
+    // have been used.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden || end.hidden) return;
+      load();
+      if (round.length > 0) showEnd();
+      else start();
+    });
+
+    start();
+    quietUntil = 0; // Nothing has moved yet.
+  </script>
+</Page>

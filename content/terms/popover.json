@@ -11,6 +11,7 @@
     "show filters without leaving the page"
   ],
   "meaning": "A small box that opens beside the thing you clicked, with extra details or a few controls. Some also open when you point at it.",
+  "question": "What is the small card that opened beside the name called?",
   "otherNames": {
     "names": [],
     "text": "None found. Carbon’s toggletip is a close relative: a small popover for extra help that opens on click, not on hover. In HTML, popover is also an attribute. It can put any element on top of the page."

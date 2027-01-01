@@ -602,7 +602,7 @@ for (const way of ["the Tab key", "the button that presses Tab", "mouse or touch
         );
       const plain = await look();
       expect(plain).toHaveLength(6);
-      if (way === "the Tab key") await page.getByRole("link", { name: "Browse" }).focus();
+      if (way === "the Tab key") await page.getByRole("link", { name: "Practice" }).focus();
 
       for (let index = 0; index < 6; index++) {
         const control = controls.nth(index);
@@ -630,7 +630,7 @@ test("focus-indicator says where the keyboard is, all the way through and after 
   stops.push(...stops.map((stop) => stop.replace("first", "second")), "Press Tab for me");
 
   await expect(where).toHaveText("nothing yet");
-  await page.getByRole("link", { name: "Browse" }).focus();
+  await page.getByRole("link", { name: "Practice" }).focus();
   for (const stop of stops) {
     await page.keyboard.press("Tab");
     await expect(where).toHaveText(stop);

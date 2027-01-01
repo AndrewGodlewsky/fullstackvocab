@@ -11,6 +11,7 @@
     "stop the page jumping when the data arrives"
   ],
   "meaning": "Plain shapes, usually grey, that hold the place of content until it arrives.",
+  "question": "What are these grey shapes, shown while a page loads, called?",
   "otherNames": {
     "names": ["Skeleton state", "Skeleton screen", "Shimmer"],
     "text": "“Skeleton state” (Carbon). “Skeleton screen” and, for phone apps, “Shimmer” (Fluent 2, which also says “skeleton”)."

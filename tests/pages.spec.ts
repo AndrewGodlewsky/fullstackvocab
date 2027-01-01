@@ -4,7 +4,7 @@
 
 import type { Frame, Locator, Page } from "@playwright/test";
 import { GROUPS } from "../src/terms.mjs";
-import { examplePage, expect, expectAccessible, HOME, openTerm, SEARCH, searchPage, stopWaits, style, termPage, TERMS, test } from "./setup.ts";
+import { examplePage, expect, expectAccessible, HOME, openTerm, PRACTICE, SEARCH, searchPage, stopWaits, style, termPage, TERMS, test } from "./setup.ts";
 
 const TERM = termPage("skeleton");
 const EXAMPLE = examplePage("skeleton");
@@ -38,7 +38,7 @@ async function expectShowing(page: Page, showing: Showing) {
   await expect(turning).toBeVisible({ visible: showing === "spinner" });
 }
 
-for (const path of ["/", HOME, SEARCH, EXAMPLE]) {
+for (const path of ["/", HOME, SEARCH, PRACTICE, EXAMPLE]) {
   test(`${path} never scrolls sideways and loads without an error`, async ({ page }) => {
     const { width, height } = page.viewportSize()!;
     await page.goto(path);
@@ -127,13 +127,36 @@ for (const [id, term] of TERMS) {
   test(`${id}: every control can be reached and seen with the keyboard`, async ({ page }) => {
     await page.goto(termPage(id));
     const [outside, inside] = await Promise.all(page.frames().map(controlNames));
-    // The example comes after the two links at the top of the page.
-    const expected = [...outside.slice(0, 2), ...inside, ...outside.slice(2)];
+    // The example comes after the three links at the top of the page.
+    const expected = [...outside.slice(0, 3), ...inside, ...outside.slice(3)];
     const stops = await tabThrough(page, expected.length);
     expect(stops.map(({ name }) => name)).toEqual(expected);
     expect(stops.filter(({ outlined }) => !outlined).map(({ name }) => name)).toEqual(unmarked);
   });
 }
+
+test("the menu leads to both parts of the site and says where you are", async ({ page }) => {
+  const menu = page.getByRole("navigation", { name: "Main" });
+  for (const [path, here, current] of [
+    [HOME, "Browse", "Browse"],
+    [SEARCH, "Browse", undefined],
+    [TERM, "Browse", undefined],
+    [PRACTICE, "Practice", "Practice"],
+  ] as const) {
+    await page.goto(path);
+    await expect(menu.getByRole("link")).toHaveText(["Browse", "Practice"]);
+    await expect(menu.locator("[aria-current=page]")).toHaveText(current ? [current] : []);
+    // More than a color: the other link is not bold.
+    for (const name of ["Browse", "Practice"]) {
+      const weight = await style(menu.getByRole("link", { name }), "font-weight");
+      expect(weight, `${name} on ${path}`).toBe(name === here ? "600" : "400");
+    }
+  }
+  await menu.getByRole("link", { name: "Browse" }).click();
+  await expect(page).toHaveURL(HOME);
+  await menu.getByRole("link", { name: "Practice" }).click();
+  await expect(page).toHaveURL(PRACTICE);
+});
 
 test("every card on the home page opens its term", async ({ page }) => {
   for (const [id, { name }] of TERMS) {
@@ -171,7 +194,7 @@ test("Skeleton works by mouse or touch", async ({ page, hasTouch }) => {
 test("Skeleton works by keyboard", async ({ page }) => {
   await openTerm(page, "skeleton");
   const example = parts(page);
-  for (let presses = 0; presses < 3; presses++) await page.keyboard.press("Tab");
+  for (let presses = 0; presses < 4; presses++) await page.keyboard.press("Tab");
   await expect(example.skeleton).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(example.loadAgain).toBeFocused();
@@ -249,6 +272,21 @@ test("an example opened directly is cut off from the site too", async ({ page })
   await expect(page.locator("main")).toHaveAttribute("data-showing", "list");
 });
 
+test("highlighted words can be read in light and dark contrast themes", async ({ page }) => {
+  for (const path of [TERM, `${HOME}search/#q=little+box+that+pops+up`]) {
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ forcedColors: "active", colorScheme });
+      await page.goto(path);
+      const mark = page.locator("main mark").first();
+      await expect(mark).toBeVisible();
+      const color = await style(mark, "color");
+      // Chrome puts the page's color behind each word, whatever the mark's own is.
+      expect(color).not.toBe(await style(page.locator("body"), "background-color"));
+      expect(color).not.toBe(await style(mark, "background-color"));
+    }
+  }
+});
+
 // Windows contrast themes replace every background and border color.
 test("Skeleton can be read with forced colors", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
@@ -299,7 +337,7 @@ test("the report link opens a new issue with the term's name", async ({ page }) 
 });
 
 test("the preview asks not to be listed, and the holding page does not", async ({ page }) => {
-  for (const path of [HOME, SEARCH, ...TERMS.flatMap(([id]) => [termPage(id), examplePage(id)])]) {
+  for (const path of [HOME, SEARCH, PRACTICE, ...TERMS.flatMap(([id]) => [termPage(id), examplePage(id)])]) {
     const response = await page.goto(path);
     expect(response!.headers()["x-robots-tag"]).toBe("noindex");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
@@ -390,23 +428,24 @@ test("the home page, the results and Skeleton have the controls they should, in 
   };
   await page.goto(HOME);
   const cards = await page.locator("h3").allInnerTexts();
-  const box = ["Full Stack Vocab", "Browse", "What does it look like, or what does it do?", "Find the word"];
+  const box = ["Full Stack Vocab", "Browse", "Practice", "What does it look like, or what does it do?", "Find the word"];
   const tries = ["“dropdown you can type in”", "“too many options on one screen”"];
-  expect(await names(6 + TERMS.length)).toEqual([...box, ...tries, ...cards]);
+  expect(await names(7 + TERMS.length)).toEqual([...box, ...tries, ...cards]);
 
   await page.goto(searchPage("little box that pops up and goes away"));
   await expect(page.getByRole("heading", { name: "Popover" })).toBeVisible();
-  expect(await names(6)).toEqual([...box, "Try it and learn it", "Popover"]);
+  expect(await names(7)).toEqual([...box, "Try it and learn it", "Popover"]);
   await page.goto(searchPage("xyzzy"));
   await page.reload(); // Starts from the top again: only the part after the # changed.
   await expect(page.getByText("No word matches that yet.")).toBeVisible();
-  expect(await names(5)).toEqual([...box, "Browse every word"]);
+  expect(await names(6)).toEqual([...box, "Browse every word"]);
 
   await page.goto(TERM);
   const publishers = term.sources.map(({ publisher }) => publisher);
   const expected = [
     "Full Stack Vocab",
     "Browse",
+    "Practice",
     "Skeleton",
     "Load again",
     "Copy prompt",

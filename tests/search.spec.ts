@@ -50,7 +50,7 @@ test("typing and Enter, and typing and the button, show the results", async ({ p
 
 test("search works with only the keyboard", async ({ page }) => {
   await page.goto(HOME);
-  for (let presses = 0; presses < 3; presses++) await page.keyboard.press("Tab");
+  for (let presses = 0; presses < 4; presses++) await page.keyboard.press("Tab");
   await expect(field(page)).toBeFocused();
   await page.keyboard.type(BOX);
   await page.keyboard.press("Tab");
